@@ -274,3 +274,16 @@ import JSP621
 #print axioms JSP621.Score.Terminal.blank
 #print axioms JSP621.Score.local_robust
 #print axioms JSP621.Score.Terminal.contacts
+#print axioms JSP621.Score.Centered.critical
+#print axioms JSP621.Score.Centered.closed
+#print axioms JSP621.Score.Centered.intact
+#print axioms JSP621.Score.Centered.first
+#print axioms JSP621.Score.Terminal.robust_triple
+#print axioms JSP621.Score.EssentialHost.subcubic
+#print axioms JSP621.Score.EssentialHost.clean_of_no_boundary
+#print axioms JSP621.Score.Terminal.no_essential_pair
+#print axioms JSP621.Score.FirstQ.positive_hard
+#print axioms JSP621.Score.Step.bundle_drop
+#print axioms JSP621.Score.Circuit.no_near_low
+#print axioms JSP621.Score.Circuit.propagate
+#print axioms JSP621.Score.Circuit.three_low
