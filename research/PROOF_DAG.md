@@ -51,3 +51,7 @@ The optional classification in Order.lean rules out 47 and 58 using Pan Arabica'
 For an input of N≥26, if 11τ+5>5N then I11 and m+2c≤n force n=N, c=1, m=n−2 and b=0. This contradicts the last order in the list. Hence **11|S|≥6N+5** for some Sidon S, with no upper limit on N. Likewise a proportional violation has b≥1 and the obstruction inequality in step 4 gains an additional 9 on its left. This cannot close the gap in slope. At N=56, the permitted numbers (56,54,25) have b=1 and 11·31=6·56+5, whereas the target demands at least 32 points.
 
 MarkExpand proves FirstQ.marked by reserved-pair expansion. QCharge uses it for the component containing the folded point. QFinish combines two separated parity classes assuming the required separation. FiveBudget supplies both replacement lower bounds. FivePairTouch localizes lost positions on a surviving intact block.
+
+## Essential five-edge copy
+
+FiveHost.separate reduces the essential case to six single arms. FiveFrame.failure lists the possible witnesses to failure of each identification. Realized.generate and contracted_witness_rank supply the rank consequences directly from finite submodularity. Six.clean_rotation needs a meeting at every adjacency. The missing link is the elimination of low ranks and simultaneous transversal partitions, followed by the clean-column contradiction and the case of intersecting obstructions.

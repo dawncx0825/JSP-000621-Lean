@@ -255,3 +255,16 @@ public import JSP621.FiveMirror
 public import JSP621.FiveOne
 public import JSP621.WitnessRank
 public import JSP621.Realized
+public import JSP621.FivePeel
+public import JSP621.FiveRowLoss
+public import JSP621.FiveDoubleRank
+public import JSP621.FiveSeparate
+public import JSP621.FiveRealize
+public import JSP621.FiveStem
+public import JSP621.FiveFailure
+public import JSP621.RealizedUnique
+public import JSP621.WitnessContract
+public import JSP621.RimRank
+public import JSP621.RimCoincidence
+public import JSP621.RimContract
+public import JSP621.RimClean

@@ -371,3 +371,13 @@ import JSP621
 #print axioms JSP621.Score.FiveFrame.no_single
 #print axioms JSP621.Score.FiveHost.both_disjoint
 #print axioms JSP621.Exterior.Realized.triple
+#print axioms JSP621.Score.FiveFrame.double_rank
+#print axioms JSP621.Score.FiveHost.separate
+#print axioms JSP621.Score.FiveHost.apart12
+#print axioms JSP621.Score.FiveFrame.failure
+#print axioms JSP621.Exterior.Realized.generate
+#print axioms JSP621.Exterior.Meet.generate
+#print axioms JSP621.Exterior.contracted_witness_rank
+#print axioms JSP621.Exterior.Six.only_one
+#print axioms JSP621.Exterior.Six.contracted
+#print axioms JSP621.Exterior.Six.clean_rotation

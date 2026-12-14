@@ -53,3 +53,5 @@ python3 scripts/barrier14.py
 Set PYTHON to another suitable interpreter if needed. The last two checks are independent exploratory runs. No Lean result trusts their output. The scripts write verification logs under verification/. This development is incomplete.
 
 The default build also covers the reserved triple estimate, marked component bounds for rim folds, and both five-edge replacement costs. These are intermediate statements.
+
+The essential five-edge case now has six single arms by [FiveSeparate](JSP621/FiveSeparate.lean). [RimClean](JSP621/RimClean.lean) supplies a conditional column selection lemma.
