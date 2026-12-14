@@ -249,3 +249,6 @@ import JSP621
 #print axioms JSP621.Gadget.no_touch
 #print axioms JSP621.Score.FirstQ.p3_two
 #print axioms JSP621.Score.FirstQ.p3_no_one
+#print axioms JSP621.Merge.no_three
+#print axioms JSP621.Score.two_cases_of_failure
+#print axioms JSP621.Score.target_of_two_cases

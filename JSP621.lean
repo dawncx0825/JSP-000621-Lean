@@ -58,3 +58,10 @@ public import JSP621.P3Arm
 public import JSP621.P3Charge
 public import JSP621.P3Finish
 public import JSP621.P3Private
+public import JSP621.Duo
+public import JSP621.DuoOuter
+public import JSP621.DuoModel
+public import JSP621.DuoCritical
+public import JSP621.DuoBlank
+public import JSP621.DuoFinish
+public import JSP621.TwoCases
