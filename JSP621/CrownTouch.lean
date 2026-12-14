@@ -12,7 +12,7 @@ open E757 PA757 Finset Score Packing
 variable {α : Type*} [DecidableEq α] {g : Fin 6 → α} {G O : System α} {a : Occ α}
 local notation "M" => swap g G
 
-private theorem restrict_block (hg : Function.Injective g) (hd : Disjoint (row g) (verts G))
+theorem restrict_block (hg : Function.Injective g) (hd : Disjoint (row g) (verts G))
     (h : Valid O M a) :
     a.1 ⊆ insert {g 0,g 3,g 4} (insert {g 1,g 3,g 5} G) ∧
     g 0 ∉ a.2 ∧ g 1 ∉ a.2 := by

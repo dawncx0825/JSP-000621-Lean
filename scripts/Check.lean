@@ -418,3 +418,10 @@ import JSP621
 #print axioms JSP621.Score.FirstQ.shared_only
 #print axioms JSP621.Score.shared_of_failure
 #print axioms JSP621.Score.SharedRow.robust
+#print axioms JSP621.Score.Valid.squash
+#print axioms JSP621.Score.Label.five_compatible
+#print axioms JSP621.Crown.both
+#print axioms JSP621.Crown.single
+#print axioms JSP621.Crown.shared
+#print axioms JSP621.Score.FirstQ.shared_special
+#print axioms JSP621.Score.SharedRow.induction
