@@ -1,11 +1,12 @@
 module
-public import JSP621.EssentialCut
+public import JSP621.P3Bare
 public import JSP621.ThreeLinks
 
 /-!
 Reserve one of the four links. On a one-slot component no point of a
 contact can be prescribed together with every other point of the component.
-This gives the six-position lower bound even for a defective packing.
+If all three blocks are defective, distinct-block compatibility forces
+six distinct links, a contradiction.
 -/
 @[expose] public section
 namespace JSP621.Score
@@ -16,7 +17,7 @@ variable {α : Type*} [DecidableEq α] {H K C : System α}
 theorem P3Cut.strict (d : P3Cut H x K c) (hx : x ∈ verts H) : K ⊂ H :=
   lt_of_le_of_lt d.sub (del_strict hx)
 
-theorem P3Cut.matching_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H) :
+theorem BareCut.matching_at (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H) :
     ∀ X ⊆ comps K, X.Nonempty → ∑ C ∈ X, c C < (X.biUnion (links H)).card := by
   intro X hX ne
   exact strict_matching h.co h.hn h.cr X c ne
@@ -25,7 +26,7 @@ theorem P3Cut.matching_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x �
     (fun _ ha _ hb n => disjoint_verts_of_comps (hX ha) (hX hb) n)
     (fun C hc => (d.sharp C (hX hc)).2.1.capacity)
 
-theorem P3Cut.sat_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+theorem BareCut.sat_at (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (sat : ∑ C ∈ comps K, c C = 3) :
     (H \ K).card = 4 ∧ (comps K).biUnion (links H) = H \ K ∧
       (incidences H K).card ≤ 9 ∧ ((incidences H K).card = 9 → deg H x = 3) := by
@@ -47,7 +48,7 @@ theorem P3Cut.sat_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ ve
   have := d.matching_at h hx _ (Subset.refl _) ne
   exact ⟨count.1,eq_of_subset_of_card_le (surviving_links H K) (by omega),count.2⟩
 
-theorem P3Cut.no_cover_at (d : P3Cut H x K c) (h : EssentialStage H x) (_hx : x ∈ verts H)
+theorem BareCut.no_cover_at (d : BareCut H x K c) (h : EssentialStage H x) (_hx : x ∈ verts H)
     {U : System α → Finset α} (hu : ∀ C ∈ comps K, IsTauSet C (U C))
     (hit : ∀ e ∈ H \ K, ∃ C ∈ comps K, (e ∩ U C).Nonempty) : False := by
   have hn := (h.adm.mono d.sub).edges_nonempty
@@ -66,10 +67,12 @@ theorem P3Cut.no_cover_at (d : P3Cut H x K c) (h : EssentialStage H x) (_hx : x 
   omega
 
 /-- The reserved link may also be the extra edge of a critical reduction. -/
-theorem P3Cut.reserve_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+theorem BareCut.reserve_off (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (sat : ∑ C ∈ comps K, c C = 3) (hc : C ∈ comps K) (one : c C = 1)
-    {p : Position α} (hp : p ∈ incidences H C)
-    (joint : ∀ y ∈ verts C, CanPrescribe C {p.2,y}) : False := by
+    {p : Position α} (hp : p ∈ incidences H C) :
+    ∃ q ∈ incidences H C, q.1 ≠ p.1 ∧
+      ∀ t ∈ incidences H C, t.1 = p.1 → ¬ CanPrescribe C {t.2,q.2} := by
+  by_contra! joint
   obtain ⟨count,all,_⟩ := d.sat_at h hx sat
   have hl : p.1 ∈ (comps K).biUnion (links H) :=
     mem_biUnion.mpr ⟨C,hc,by rw [link_positions];exact mem_image_of_mem _ hp⟩
@@ -96,21 +99,31 @@ theorem P3Cut.reserve_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x �
     rw [← (show (f i).1 = A from (mem_filter.mp hi).2)]
     exact (hf i).2.1
   have can : ∀ A ∈ comps K, ∃ T, IsTauSet A T ∧ IsTransversal (W A) T ∧
-      (A = C → p.2 ∈ T) := by
+      (A = C → (p.1 ∩ T).Nonempty) := by
     intro A ha
     by_cases eq : A = C
     · subst A
       rcases (W C).eq_empty_or_nonempty with hw|hw
-      · obtain ⟨T,ht,hm⟩ := joint p.2 (point_mem hp)
-        exact ⟨T,ht,by simp [hw,IsTransversal],fun _ => hm (by simp)⟩
+      · have kn := (h.adm.mono d.sub).edges_nonempty
+        obtain ⟨T,ht,hm⟩ := (d.critical.component kn hc).available
+          (fun _ he => kn _ ((isClosedIn_of_mem_comps hc).1 he)) (point_mem hp)
+        exact ⟨T,ht,by simp [hw,IsTransversal],fun _ => ⟨p.2,mem_inter.mpr
+          ⟨(mem_inter.mp (mem_sigma.mp hp).2).1,hm⟩⟩⟩
       obtain ⟨e,ew⟩ := card_eq_one.mp (show (W C).card = 1 by
         have := cap C;have := hw.card_pos;omega)
-      obtain ⟨y,hy⟩ := (mem_filter.mp (sub C (show e ∈ W C by rw [ew];simp))).2
-      obtain ⟨T,ht,hm⟩ := joint y (mem_inter.mp hy).2
-      refine ⟨T,ht,?_,fun _ => hm (by simp)⟩
+      have hw' : e ∈ W C := by rw [ew];simp
+      have ne : e ≠ p.1 := by
+        obtain ⟨i,_,rfl⟩ := mem_image.mp hw'
+        exact (mem_erase.mp i.property).1
+      have el := sub C hw'
+      rw [link_positions] at el
+      obtain ⟨q,hq,rfl⟩ := mem_image.mp el
+      obtain ⟨t,ht,te,T,hT,hm⟩ := joint q hq ne
+      refine ⟨T,hT,?_,fun _ => ⟨t.2,mem_inter.mpr
+        ⟨te ▸ (mem_inter.mp (mem_sigma.mp ht).2).1,hm (by simp)⟩⟩⟩
       intro g hg
       rw [ew,mem_singleton] at hg
-      exact ⟨y,mem_inter.mpr ⟨hg.symm ▸ (mem_inter.mp hy).1,hm (by simp)⟩⟩
+      exact ⟨q.2,mem_inter.mpr ⟨hg.symm ▸ (mem_inter.mp (mem_sigma.mp hq).2).1,hm (by simp)⟩⟩
     obtain ⟨T,ht,hm⟩ := (d.sharp A ha).2.1.capacity _ (sub A) (cap A)
     exact ⟨T,ht,hm,fun h => (eq h).elim⟩
   choose! U hu using can
@@ -118,10 +131,17 @@ theorem P3Cut.reserve_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x �
   intro e he
   by_cases eq : e = p.1
   · subst e
-    exact ⟨C,hc,p.2,mem_inter.mpr ⟨(mem_inter.mp (mem_sigma.mp hp).2).1,(hu C hc).2.2 rfl⟩⟩
+    exact ⟨C,hc,(hu C hc).2.2 rfl⟩
   let i : ↥D := ⟨e,mem_erase.mpr ⟨eq,all.symm ▸ he⟩⟩
   exact ⟨_,(hf i).1,(hu _ (hf i).1).2.1 e (mem_image.mpr
     ⟨i,mem_filter.mpr ⟨mem_attach _ _,rfl⟩,rfl⟩)⟩
+
+theorem BareCut.reserve_at (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+    (sat : ∑ C ∈ comps K, c C = 3) (hc : C ∈ comps K) (one : c C = 1)
+    {p : Position α} (hp : p ∈ incidences H C)
+    (joint : ∀ y ∈ verts C, CanPrescribe C {p.2,y}) : False := by
+  obtain ⟨q,hq,_,bad⟩ := d.reserve_off h hx sat hc one hp
+  exact bad p hp rfl (joint _ (point_mem hq))
 
 theorem Robust.budget (rob : Robust H) (s : C ⊆ H) (hq : Maximizing H C Q) :
     amount C Q + Q.card ≤ (incidences H C).card :=
@@ -136,11 +156,11 @@ theorem Robust.intact (rob : Robust H) (s : C ⊆ H) {a : Occ α}
   unfold score at hs
   omega
 
-theorem P3Cut.single_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+theorem BareCut.not_single (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3)
     (hc : C ∈ comps K) (one : c C = 1) (high : 2 ≤ value unitCost C)
     (small : (incidences H C).card ≤ 6) :
-    value unitCost C = 2 ∧ (incidences H C).card = 6 ∧ ¬ LeafHit H C := by
+    False := by
   have kn := (h.adm.mono d.sub).edges_nonempty
   have s : C ⊂ H := lt_of_le_of_lt (isClosedIn_of_mem_comps hc).1 (d.strict hx)
   have r := d.critical.component kn hc
@@ -182,9 +202,43 @@ theorem P3Cut.single_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈
     have := no a ha
     omega
   unfold excess at gap
-  refine ⟨by omega,by omega,fun leaf => ?_⟩
-  have := leaf.free.contact_lt rob s.1 hq
+  have pairs := (h.step cs r co hq).raw_pairs nn
+  have distinct := defect_distinct rob s.1 hq pairs no (by omega)
+    (fun _ hp => d.reserve_off h hx sat hc one hp)
+  have sub : links H C ⊆ (comps K).biUnion (links H) :=
+    fun _ he => mem_biUnion.mpr ⟨C,hc,he⟩
+  obtain ⟨cnt,all,_⟩ := d.sat_at h hx sat
+  rw [all] at sub
+  have := card_le_card sub
   omega
+
+theorem P3Cut.matching_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H) :
+    ∀ X ⊆ comps K, X.Nonempty → ∑ C ∈ X, c C < (X.biUnion (links H)).card :=
+  d.bare.matching_at h hx
+
+theorem P3Cut.sat_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+    (sat : ∑ C ∈ comps K, c C = 3) :
+    (H \ K).card = 4 ∧ (comps K).biUnion (links H) = H \ K ∧
+      (incidences H K).card ≤ 9 ∧ ((incidences H K).card = 9 → deg H x = 3) :=
+  d.bare.sat_at h hx sat
+
+theorem P3Cut.no_cover_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+    {U : System α → Finset α} (hu : ∀ C ∈ comps K, IsTauSet C (U C))
+    (hit : ∀ e ∈ H \ K, ∃ C ∈ comps K, (e ∩ U C).Nonempty) : False :=
+  d.bare.no_cover_at h hx hu hit
+
+theorem P3Cut.reserve_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+    (sat : ∑ C ∈ comps K, c C = 3) (hc : C ∈ comps K) (one : c C = 1)
+    {p : Position α} (hp : p ∈ incidences H C)
+    (joint : ∀ y ∈ verts C, CanPrescribe C {p.2,y}) : False :=
+  d.bare.reserve_at h hx sat hc one hp joint
+
+theorem P3Cut.single_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+    (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3)
+    (hc : C ∈ comps K) (one : c C = 1) (high : 2 ≤ value unitCost C)
+    (small : (incidences H C).card ≤ 6) :
+    value unitCost C = 2 ∧ (incidences H C).card = 6 ∧ ¬ LeafHit H C :=
+  (d.bare.not_single h hx rob sat hc one high small).elim
 
 theorem P3Cut.matching (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H) :
     ∀ X ⊆ comps K, X.Nonempty → ∑ C ∈ X, c C < (X.biUnion (links H)).card :=

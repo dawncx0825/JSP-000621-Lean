@@ -12,21 +12,6 @@ open E757 PA757 Finset Packing
 variable {α : Type*} [DecidableEq α] {H K A B C : System α}
   {Q : Finset (Occ α)} {x : α} {c : System α → ℕ}
 
-private theorem LeafHit.strict_at (leaf : LeafHit H C) (h : EssentialStage H x) (rob : Robust H)
-    (s : C ⊆ del H {x}) (r : Critical C) (co : Connected C)
-    {k : ℕ} (sh : Sharp H C k) :
-    6 * value unitCost C < 2 * ((incidences H C).card : ℤ) + 3 * k := by
-  obtain ⟨Q,hq⟩ := exists_maximizing H C
-  have num := (h.ih C s r co Q hq).1.resolve_right
-    (fun a => leaf.incompatible (h.adm.mono s) a.2.2)
-  have pos := leaf.free.contact_lt rob (s.trans (del_subset _ _)) hq
-  have cnt : amount C Q ≤ 2 * Q.card := total_le_twice C Q Prod.fst Prod.snd
-  unfold excess at num
-  apply lt_of_le_of_ne sh.2.2.1
-  intro tie
-  have := (sh.2.2.2 tie).1
-  omega
-
 private theorem choose_positions {e : Finset α} {I J : Finset α}
     (ha : IsL3 H) (_he : e ∈ H) (few : (e ∩ verts B).card ≤ 2)
     (i : I ⊆ verts B) (j : J ⊆ verts B) (dis : Disjoint I J)
@@ -123,16 +108,16 @@ private theorem double_cover (h : EssentialStage H x) (s : B ⊂ H) (sc : B ⊆ 
   rw [lg]
   exact ⟨z,mem_inter.mpr ⟨(mem_inter.mp hz).1,hit (by simp)⟩⟩
 
-theorem P3Cut.link_min_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+theorem BareCut.link_min_at (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (hc : C ∈ comps K) : c C < (links H C).card := by
   have := d.matching_at h hx {C} (singleton_subset_iff.mpr hc) (singleton_nonempty _)
   rwa [sum_singleton,singleton_biUnion] at this
 
-theorem P3Cut.pos_min_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+theorem BareCut.pos_min_at (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (hc : C ∈ comps K) : c C < (incidences H C).card :=
   (d.link_min_at h hx hc).trans_le (links_le_positions H C)
 
-private theorem P3Cut.split_absurd (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+private theorem BareCut.split_absurd (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3)
     (eq : comps K = {A,B}) (ne : A ≠ B) (one : c A = 1) (two : c B = 2)
     (high : value unitCost B = 3) (small : (incidences H B).card ≤ 7) : False := by
@@ -184,14 +169,14 @@ private theorem P3Cut.split_absurd (d : P3Cut H x K c) (h : EssentialStage H x) 
     exact ⟨A,ha,z,mem_inter.mpr ⟨(mem_inter.mp hz).1,by simpa [U] using sz⟩⟩
   exact ⟨B,hb,by simpa [U,ne.symm] using hit g (mem_erase.mpr ⟨ge,hg⟩)⟩
 
-private theorem P3Cut.split (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+private theorem BareCut.split (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3)
     (eq : comps K = {A,B}) (ne : A ≠ B) (one : c A = 1) (two : c B = 2)
     (value4 : value unitCost K = 4) : False := by
   have ha : A ∈ comps K := by rw [eq];simp
   have hb : B ∈ comps K := by rw [eq];simp
   have kn := (h.adm.mono d.sub).edges_nonempty
-  obtain ⟨_,_,cnt,leaf⟩ := d.sat_at h hx sat
+  obtain ⟨_,_,cnt,_⟩ := d.sat_at h hx sat
   have vals := value_sum unitCost kn
   have pos := positions_bound H K
   rw [eq,sum_pair ne] at vals pos
@@ -201,18 +186,11 @@ private theorem P3Cut.split (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x
   have lb := d.pos_min_at h hx hb
   have force : 2 ≤ value unitCost A → 6 ≤ (incidences H A).card := by
     intro high
-    exact (d.single_at h hx rob sat ha one high (by omega)).2.1.ge
+    exact (d.not_single h hx rob sat ha one high (by omega)).elim
   have strict : (incidences H A).card = 6 → value unitCost A = 2 →
       6 * value unitCost B < 2 * ((incidences H B).card : ℤ) + 6 := by
     intro i6 p2
-    have na := (d.single_at h hx rob sat ha one (by omega) i6.le).2.2
-    obtain ⟨D,hd,hD⟩ := d.leaf (leaf (by omega))
-    rw [eq,mem_insert,mem_singleton] at hd
-    rcases hd with rfl|rfl
-    · exact (na hD).elim
-    have := hD.strict_at h rob ((isClosedIn_of_mem_comps hb).1.trans d.sub)
-      (d.critical.component kn hb) (component_connected kn hb) (d.sharp _ hb)
-    omega
+    exact (d.not_single h hx rob sat ha one p2.ge i6.le).elim
   obtain ⟨_,high,_,small⟩ := P3.split_values
     (p:=value unitCost A) (q:=value unitCost B)
     (i:=(incidences H A).card) (k:=(incidences H B).card)
@@ -221,7 +199,7 @@ private theorem P3Cut.split (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x
   exact d.split_absurd h hx rob sat eq ne one two high (by omega)
 
 /-- The two four-link rows are impossible. -/
-theorem P3Cut.no_sat_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+theorem BareCut.no_sat_at (d : BareCut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3) : False := by
   have value4 : value unitCost K = 4 := by
     rcases d.cases with h|h|h <;> omega
@@ -258,9 +236,21 @@ theorem P3Cut.no_sat_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈
   exact P3.three_singles (p:=value unitCost A) (q:=value unitCost B) (r:=value unitCost C)
     (i:=(incidences H A).card) (k:=(incidences H B).card) (l:=(incidences H C).card)
     (by omega) (by omega) (by omega) (by omega) (by omega)
-    (fun p => by have := d.single_at h hx rob sat ha (by omega) p (by omega); omega)
-    (fun p => by have := d.single_at h hx rob sat hb (by omega) p (by omega); omega)
-    (fun p => by have := d.single_at h hx rob sat hc (by omega) p (by omega); omega)
+    (fun p => (d.not_single h hx rob sat ha (by omega) p (by omega)).elim)
+    (fun p => (d.not_single h hx rob sat hb (by omega) p (by omega)).elim)
+    (fun p => (d.not_single h hx rob sat hc (by omega) p (by omega)).elim)
+
+theorem P3Cut.link_min_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+    (hc : C ∈ comps K) : c C < (links H C).card :=
+  d.bare.link_min_at h hx hc
+
+theorem P3Cut.pos_min_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+    (hc : C ∈ comps K) : c C < (incidences H C).card :=
+  d.bare.pos_min_at h hx hc
+
+theorem P3Cut.no_sat_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
+    (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3) : False :=
+  d.bare.no_sat_at h hx rob sat
 
 theorem P3Cut.clean_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (rob : Robust H) :

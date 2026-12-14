@@ -23,7 +23,7 @@ theorem strict (d : P3Arm H G f j x a) : insert f (insert j G) ⊂ H := by
   rw [card_pair d.ne] at this
   exact (show ¬ deg H x ≤ 2 by rw [d.dx];decide) this
 
-theorem pos_total (d : P3Arm H G f j x a) (ha : InA H) (fk : f ∈ K) (jk : j ∈ K) :
+theorem pos_local (d : P3Arm H G f j x a) (ha : IsL3 H) (fk : f ∈ K) (jk : j ∈ K) :
     ∑ C ∈ comps K, (rawPos H G K C).card ≤ 2 + 3 * (G \ K).card := by
   have dis : (comps K : Set (System α)).PairwiseDisjoint (rawPos H G K) :=
     disjoint_positions (H \ K) (show (comps K : Set (System α)).PairwiseDisjoint
@@ -48,18 +48,19 @@ theorem pos_total (d : P3Arm H G f j x a) (ha : InA H) (fk : f ∈ K) (jk : j �
     rw [positions,card_sigma]
     have cnt : ∑ e ∈ G \ K, (e ∩ verts G).card ≤ ∑ _e ∈ G \ K, 3 :=
       sum_le_sum (fun e he => (card_le_card inter_subset_left).trans
-        (ha.1.card3 e (d.sub (mem_sdiff.mp he).1)).le)
+        (ha.card3 e (d.sub (mem_sdiff.mp he).1)).le)
     simpa [mul_comm] using cnt
   exact ((card_le_card sub).trans (card_union_le _ _)).trans (Nat.add_le_add d.budget extra)
 
-theorem special (d : P3Arm H G f j x a) (h : FirstQ H) (rob : Robust H)
+theorem special_local (d : P3Arm H G f j x a) (h : EssentialStage H x) (rob : Robust H)
+    (ih : ∀ C ⊆ insert f (insert j G), Critical C → Connected C → Core unitCost H C)
     (hk : K ⊆ insert f (insert j G)) (ck : Critical K)
     (hc : C ∈ comps K) (fc : f ∈ C) (jc : j ∈ C) :
     6 * value unitCost C ≤ 7 + 2 * ((rawPos H G K C).card : ℤ) := by
   have sub := (isClosedIn_of_mem_comps hc).1
   have sc : C ⊂ H := lt_of_le_of_lt (sub.trans hk) d.strict
-  have kn := (h.cl.1.mono (hk.trans d.subH)).edges_nonempty
-  have ac := h.cl.1.mono sc.1
+  have kn : ∀ e ∈ K, e.Nonempty := fun _ he => h.hn _ (d.subH (hk he))
+  have cn : ∀ e ∈ C, e.Nonempty := fun _ he => h.hn _ (sc.1 he)
   have cc := ck.component kn hc
   have co := component_connected kn hc
   have leaf : ∀ e ∈ C, a ∈ e → e = f := by
@@ -70,9 +71,9 @@ theorem special (d : P3Arm H G f j x a) (h : FirstQ H) (rob : Robust H)
   have da : deg C a ≤ 1 := card_le_one.mpr fun _ hi _ hj =>
     (leaf _ (mem_filter.mp hi).1 (mem_filter.mp hi).2).trans
       (leaf _ (mem_filter.mp hj).1 (mem_filter.mp hj).2).symm
-  have inc := leaf_not_compatible fc d.af (ac.1.card3 _ fc) leaf
+  have inc := leaf_not_compatible fc d.af (h.lin.card3 _ (sc.1 fc)) leaf
   obtain ⟨Q,hq⟩ := exists_maximizing H C
-  have num := h.ih C sc cc co Q hq
+  have num := ih C (sub.trans hk) cc co Q hq
   have bound := num.1.resolve_right (fun t => inc t.2.2)
   have two : amount C Q ≤ 2 * Q.card := total_le_twice C Q Prod.fst Prod.snd
   let V := fun u : Occ α => positions (H \ C) u.2
@@ -125,8 +126,8 @@ theorem special (d : P3Arm H G f j x a) (h : FirstQ H) (rob : Robust H)
         (not_disjoint_iff.mpr ⟨x,d.xf,xu⟩)
       have ae : a ∈ verts u.1 \ u.2 := mem_sdiff.mpr ⟨mem_verts_of_mem fin d.af,
         fun au => by have := v.degree au;omega⟩
-      have := intact_end_degree unitCost (fun _ _ => le_rfl) co ac.edges_nonempty cc
-        (fun e he => (ac.1.card3 e he).le) (fun D hd => h.ih D (lt_trans hd sc))
+      have := intact_end_degree unitCost (fun _ _ => le_rfl) co cn cc
+        (fun e he => (h.lin.card3 e (sc.1 he)).le) (fun D hd => ih D ((hd.1.trans sub).trans hk))
         ((nonnegative_iff hq).mpr (by omega)) v full ae
       omega
     have := card_le_card empty
@@ -156,5 +157,16 @@ theorem special (d : P3Arm H G f j x a) (h : FirstQ H) (rob : Robust H)
     exact ((card_le_card incl).trans card_image_le).trans smallX
   unfold excess at tie bound
   omega
+
+theorem pos_total (d : P3Arm H G f j x a) (ha : InA H) (fk : f ∈ K) (jk : j ∈ K) :
+    ∑ C ∈ comps K, (rawPos H G K C).card ≤ 2 + 3 * (G \ K).card :=
+  d.pos_local ha.1 fk jk
+
+theorem special (d : P3Arm H G f j x a) (h : FirstQ H) (rob : Robust H)
+    (hk : K ⊆ insert f (insert j G)) (ck : Critical K)
+    (hc : C ∈ comps K) (fc : f ∈ C) (jc : j ∈ C) :
+    6 * value unitCost C ≤ 7 + 2 * ((rawPos H G K C).card : ℤ) :=
+  d.special_local (h.stage (mem_verts_of_mem d.first d.xf)) rob
+    (fun C sc => h.ih C (lt_of_le_of_lt sc d.strict)) hk ck hc fc jc
 
 end JSP621.Score.P3Arm
