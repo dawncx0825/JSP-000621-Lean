@@ -49,3 +49,12 @@ public import JSP621.MergeCross
 public import JSP621.MergeMinimal
 public import JSP621.MergeFinish
 public import JSP621.Frontier
+public import JSP621.Gadget
+public import JSP621.GridTable
+public import JSP621.GridSparse
+public import JSP621.GadgetClass
+public import JSP621.P3Trace
+public import JSP621.P3Arm
+public import JSP621.P3Charge
+public import JSP621.P3Finish
+public import JSP621.P3Private

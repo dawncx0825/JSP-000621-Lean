@@ -245,3 +245,7 @@ import JSP621
 #print axioms JSP621.Merge.side_impossible
 #print axioms JSP621.Merge.no_cross
 #print axioms JSP621.Score.frontier_of_failure
+#print axioms JSP621.Gadget.closed
+#print axioms JSP621.Gadget.no_touch
+#print axioms JSP621.Score.FirstQ.p3_two
+#print axioms JSP621.Score.FirstQ.p3_no_one
