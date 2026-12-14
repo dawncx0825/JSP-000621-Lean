@@ -11,29 +11,34 @@ open E757 PA757 Finset Packing
 variable {α : Type*} [DecidableEq α] {N K : System α}
   {x : α} {Q : Finset (Occ α)} {c : System α → ℕ}
 
-private theorem FullPositions.match_links (u : FullPositions N K Q) (lin : IsL3 N) :
+theorem match_positions {m : ℕ} (hm : 0 < m) (V : Finset α) (hq : Maximizing N K Q)
+    (large : ∀ a ∈ Q, m ≤ (positions (N \ K) a.2).card)
+    (small : ∀ e ∈ N \ K, (e ∩ V).card ≤ m) (subV : verts K ⊆ V) :
     ∃ f : Occ α → Finset α, Set.InjOn f Q ∧
       ∀ a ∈ Q, f a ∈ N \ K ∧ (f a ∩ a.2).Nonempty := by
   let D := fun a : Occ α => positions (N \ K) a.2
   let E := fun a => (D a).image Sigma.fst
   have hall : ∀ W ⊆ Q, W.card ≤ ∑ _e ∈ W.biUnion E, 1 := by
     intro W hw
-    have sub : W.biUnion D ⊆ (W.biUnion E).sigma id := by
+    have sub : W.biUnion D ⊆ (W.biUnion E).sigma (fun e => e ∩ V) := by
       intro p hp
       obtain ⟨a,ha,hp⟩ := mem_biUnion.mp hp
       exact mem_sigma.mpr ⟨mem_biUnion.mpr ⟨a,ha,mem_image_of_mem _ hp⟩,
-        (mem_inter.mp (mem_sigma.mp hp).2).1⟩
-    have size : ∀ e ∈ W.biUnion E, (id e).card = 3 := by
+        mem_inter.mpr ⟨(mem_inter.mp (mem_sigma.mp hp).2).1,
+          subV ((hq.1.1 a (hw ha)).support (mem_inter.mp (mem_sigma.mp hp).2).2)⟩⟩
+    have size : ∀ e ∈ W.biUnion E, (e ∩ V).card ≤ m := by
       intro e he
-      obtain ⟨a,ha,he⟩ := mem_biUnion.mp he
+      obtain ⟨a,_,he⟩ := mem_biUnion.mp he
       obtain ⟨p,hp,rfl⟩ := mem_image.mp he
-      exact lin.card3 _ (mem_sdiff.mp (mem_sigma.mp hp).1).1
+      exact small _ (mem_sigma.mp hp).1
     have ds : (W : Set (Occ α)).PairwiseDisjoint D :=
-      disjoint_positions _ (u.best.1.2.subset (coe_subset.mpr hw))
+      disjoint_positions _ (hq.1.2.subset (coe_subset.mpr hw))
     have lt := card_le_card sub
-    rw [card_biUnion ds,sum_congr rfl (show ∀ a ∈ W, (D a).card = 3 from
-      fun _ ha => u.card _ (hw ha)),sum_const,smul_eq_mul,card_sigma,sum_congr rfl size,
-      sum_const,smul_eq_mul] at lt
+    rw [card_biUnion ds,card_sigma] at lt
+    have n : (∑ _a ∈ W, m) ≤ ∑ _e ∈ W.biUnion E, m :=
+      (sum_le_sum (fun a ha => large a (hw ha))).trans (lt.trans (sum_le_sum size))
+    rw [sum_const,sum_const,smul_eq_mul,smul_eq_mul] at n
+    have := Nat.le_of_mul_le_mul_right n hm
     rw [sum_const,smul_eq_mul]
     omega
   obtain ⟨g,inj,hg⟩ := hall_capacity_slots E (fun _ => 1) hall
@@ -52,6 +57,13 @@ private theorem FullPositions.match_links (u : FullPositions N K Q) (lin : IsL3 
   obtain ⟨p,hp,eq⟩ := mem_image.mp mem
   rw [← eq]
   exact ⟨(mem_sigma.mp hp).1,p.2,(mem_sigma.mp hp).2⟩
+
+private theorem FullPositions.match_links (u : FullPositions N K Q) (lin : IsL3 N) :
+    ∃ f : Occ α → Finset α, Set.InjOn f Q ∧
+      ∀ a ∈ Q, f a ∈ N \ K ∧ (f a ∩ a.2).Nonempty :=
+  match_positions (m := 3) (by decide) (verts K) u.best (fun _ ha => (u.card _ ha).ge)
+    (fun e he => card_le_card inter_subset_left |>.trans (lin.card3 e (mem_sdiff.mp he).1).le)
+    (Subset.refl _)
 
 theorem TiedCut.boundary (d : TiedCut N x K c) (h : EssentialHost N x)
     (hx : x ∈ verts N) : HasThreeBoundary K := by

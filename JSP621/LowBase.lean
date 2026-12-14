@@ -107,18 +107,14 @@ theorem low_near (hl : IsL3 H) (he : e ∈ H) (xe : x ∈ e)
   obtain ⟨ne,ye⟩ := mem_erase.mp hy
   exact ⟨e,he,xe,y,ye,ne.symm,(off _ ye ne).le⟩
 
-theorem EssentialHost.near_base (h : EssentialHost H x) (dx : deg H x = 3)
-    (hx : x ∈ verts H) (low : NearLow H x)
-    (co : Connected (del H {x})) :
-    ∃ k g, LowBase H (del H {x}) x k g := by
+theorem EssentialHost.intact_base (h : EssentialHost H x) (dx : deg H x = 3)
+    (hx : x ∈ verts H) (cr : Critical (del H {x})) (v : value unitCost (del H {x}) = 2)
+    (lost : verts H \ verts (del H {x}) = {x}) (drop1 : tau H = tau (del H {x}) + 1)
+    (one : P3One H (del H {x})) : ∃ k g, LowBase H (del H {x}) x k g := by
   let B := del H {x}
-  obtain ⟨cr,v,_,cnt,c,d,_⟩ := h.clean hx dx low
-  have sub : B ⊂ H := d.strict hx
+  have sub : B ⊂ H := del_strict hx
   have hn := h.adm.edges_nonempty
-  obtain ⟨C,hc,leaf⟩ := d.leaf dx
-  rw [comps_eq_singleton co h.adm,mem_singleton] at hc
-  subst C
-  obtain ⟨_,a,ha,full,nn⟩ := low_one h sub (Subset.refl _) cr co leaf v cnt
+  obtain ⟨co,a,ha,full,nn⟩ := one
   have three := h.rob.intact sub.1 ha full
   obtain ⟨ho,hb,k,g,hg,e,i⟩ := (show Valid H B a from ha)
   rw [e] at ho hb
@@ -159,9 +155,23 @@ theorem EssentialHost.near_base (h : EssentialHost H x) (dx : deg H x = 3)
     simp [value,tau_empty,verts] at val
   have rest := sdiff_union_of_subset (del_subset B (inside g))
   rw [diff,union_comm] at rest
-  refine ⟨k,g,h.lin,rfl,d.lost,star,d.drop,hg,hb,full',?_,drop,av,
+  refine ⟨k,g,h.lin,rfl,lost,star,drop1,hg,hb,full',?_,drop,av,
     out,rest.symm,exterior_connected ha full (cr.cutFree hn co) ne (by rw [i]),val⟩
   rw [← i]
   exact three
+
+theorem EssentialHost.near_base (h : EssentialHost H x) (dx : deg H x = 3)
+    (hx : x ∈ verts H) (low : NearLow H x)
+    (co : Connected (del H {x})) :
+    ∃ k g, LowBase H (del H {x}) x k g := by
+  let B := del H {x}
+  obtain ⟨cr,v,_,cnt,c,d,_⟩ := h.clean hx dx low
+  have sub : B ⊂ H := d.strict hx
+  have hn := h.adm.edges_nonempty
+  obtain ⟨C,hc,leaf⟩ := d.leaf dx
+  rw [comps_eq_singleton co h.adm,mem_singleton] at hc
+  subst C
+  obtain ⟨_,a,ha,full,nn⟩ := low_one h sub (Subset.refl _) cr co leaf v cnt
+  exact h.intact_base dx hx cr v d.lost d.drop ⟨co,a,ha,full,nn⟩
 
 end JSP621.Score

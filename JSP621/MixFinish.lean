@@ -9,10 +9,9 @@ open E757 PA757 Finset Packing Block
 variable {α : Type*} [DecidableEq α] {H K M : System α} {a b : Occ α}
   {P Q : Finset (Occ α)} {D : Occ α → Finset (Position α)} {f : Finset α}
 
-theorem MixedEnds.impossible (m : MixedEnds H K a b f P Q D)
-    (first : FirstQ M) (hs : H ⊆ M) : False := by
+theorem MixedEnds.impossible_of_size (m : MixedEnds H K a b f P Q D)
+    (first : FirstQ M) (hg : ClassQ H) (bound : size H ≤ size M) : False := by
   obtain ⟨x,w,u,hx,hw,ne,d,wf,pair,xf,cost,av,avoid⟩ := m.prelude
-  have hg := first.cl.sub hs
   have cls := hg.sub m.h.cut.strict.1
   have cf : (f.erase u).card = 2 := by
     rw [card_erase_of_mem d.hit,hg.1.1.card3 _ (mem_sdiff.mp m.extra).1]
@@ -43,7 +42,11 @@ theorem MixedEnds.impossible (m : MixedEnds H K a b f P Q D)
     exact (disjoint_verts_del H a.2).symm.mono_right (vs.trans (verts_mono m.h.sub))
   rw [eq] at old mem
   exact l.special r dis cls m.h.cr first (del_subset _ _) m.h.valid sep old mem cr co
-    (small.trans_le (size_sub hs))
+    (small.trans_le bound)
+
+theorem MixedEnds.impossible (m : MixedEnds H K a b f P Q D)
+    (first : FirstQ M) (hs : H ⊆ M) : False :=
+  m.impossible_of_size first (first.cl.sub hs) (size_sub hs)
 
 theorem FirstQ.positive_triple (h : FirstQ H) (n : ¬ Blank H) :
     ∃ B ⊆ H, ∃ K a P Q D, ThreeBoundary B K a P Q D ∧ ¬ ThreeBlocks K Q Prod.snd := by
