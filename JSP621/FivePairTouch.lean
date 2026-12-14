@@ -17,7 +17,7 @@ local notation "M" => pair N A g w
 variable (a : FiveFrame N A g) (hw : w ∉ verts A)
 include a hw
 
-private theorem load : (∀ i ∈ V, deg M i ≤ 2) ∧ (∀ i ∈ L, deg M i ≤ 2) ∧
+theorem pair_load : (∀ i ∈ V, deg M i ≤ 2) ∧ (∀ i ∈ L, deg M i ≤ 2) ∧
     deg M (g 6) ≤ 1 ∧ deg M (g 3) ≤ 1 ∧
     (∀ e ∈ M, g 0 ∈ e → e = V ∨ e = Q) ∧ w ∉ V := by
   have one : ∀ i ∈ seven, deg D (g i) ≤ 1 := by
@@ -114,7 +114,7 @@ private theorem load : (∀ i ∈ V, deg M i ≤ 2) ∧ (∀ i ∈ L, deg M i �
 
 private theorem both (vb : Valid M M b) (touch : ¬ b.1 ⊆ D) :
     V ∈ b.1 ∧ Q ∈ b.1 ∧ L ∉ b.1 := by
-  obtain ⟨low,low',six,three,only,_⟩ := load a hw
+  obtain ⟨low,low',six,three,only,_⟩ := pair_load a hw
   have off : L ∉ b.1 := by
     intro h
     have := (low_row vb h (fun _ hi => (E757.deg_mono vb.1 _).trans (low' _ hi))
@@ -154,7 +154,7 @@ private theorem both (vb : Valid M M b) (touch : ¬ b.1 ⊆ D) :
 
 theorem pair_touch (vb : Valid M M b) (touch : ¬ b.1 ⊆ D) : g 0 ∈ b.2 :=
   (low_row vb (both a hw vb touch).1
-    (fun _ hi => (E757.deg_mono vb.1 _).trans ((load a hw).1 _ hi)) _ (mem_insert_self _ _)).1
+    (fun _ hi => (E757.deg_mono vb.1 _).trans ((pair_load a hw).1 _ hi)) _ (mem_insert_self _ _)).1
 
 private theorem missing_edge (hf : {g 0,w,u} ∈ N \ A) (hl : {g 3,w,v} ∈ N \ A)
     (vb : Valid M M b) (touch : ¬ b.1 ⊆ D)
@@ -212,7 +212,7 @@ theorem pair_drop (hf : {g 0,w,u} ∈ N \ A) (hl : {g 3,w,v} ∈ N \ A)
     (vb : Valid M M b) (touch : ¬ b.1 ⊆ D)
     (kb : b.1 ⊆ K) (s : score K b.1 b.2 = 2) :
     2 ≤ (D \ K).card ∧ 2 ≤ (positions (D \ K) b.2).card := by
-  obtain ⟨low,_,_,leaf,_,wv⟩ := load a hw
+  obtain ⟨low,_,_,leaf,_,wv⟩ := pair_load a hw
   obtain ⟨bv,bq,-⟩ := both a hw vb touch
   obtain ⟨x,xi,y,yi,xy,⟨r,rb,xr,yr⟩,p,q⟩ := two_sides (w := w) vb bv
     (fun _ hi => (E757.deg_mono vb.1 _).trans (low _ hi)) bq (mem_insert_self _ _)
