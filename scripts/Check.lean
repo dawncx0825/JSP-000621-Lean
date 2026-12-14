@@ -444,3 +444,15 @@ import JSP621
 #print axioms JSP621.Score.SharedRow.hub_cubic
 #print axioms JSP621.Score.SharedRow.high_hub
 #print axioms JSP621.Score.four_hub_of_failure
+#check @JSP621.five_ninths_cover
+#check @JSP621.five_ninths_admissible
+#check @JSP621.erdos_757
+#check @JSP621.solved
+#print JSP621.five_ninths_cover
+#print JSP621.five_ninths_admissible
+#print JSP621.erdos_757
+#print JSP621.solved
+#print axioms JSP621.five_ninths_cover
+#print axioms JSP621.five_ninths_admissible
+#print axioms JSP621.erdos_757
+#print axioms JSP621.solved

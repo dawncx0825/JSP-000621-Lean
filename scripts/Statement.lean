@@ -22,3 +22,14 @@ theorem remaining : (5 / 9 : ℝ) = sSup {c | Original c} ↔
 #print axioms precise
 #print axioms remaining
 end Audit757
+
+namespace Audit757
+theorem universal : Original (5/9) := JSP621.five_ninths_admissible
+theorem exact_answer : (5/9 : ℝ) = sSup {c | Original c} := JSP621.erdos_757
+#check @universal
+#print universal
+#print axioms universal
+#check @exact_answer
+#print exact_answer
+#print axioms exact_answer
+end Audit757
