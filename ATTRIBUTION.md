@@ -15,3 +15,5 @@ Pan Arabica Systems' order-67 code and its order-78 overlay are Apache-2.0. The 
 The two modules JSP621/P3.lean and JSP621/P3Geometry.lean are from the project owner's separate AI-assisted development supplied as JSP621-P3.zip. Only the Lean module headers and export settings were adapted. The reduction and merge proofs in this project build on that proposed ordinary-triple argument. Its local implications do not constitute a complete solution. The retained-arm argument in RawPairs and the leaf analysis in Terminal adapt Liu's induction and the cited libraries.
 
 The reserved-triple and obstruction analyses follow the corresponding arguments of Liu. The Lean modules use local formulations of the expansion, fresh-point and score-transfer conditions.
+
+The three-block prescription and Q exclusion formalize arguments from Liu, sections 3 and 10. The binary estimate uses a simultaneous packing restriction after padding and a leaf exclusion derived from the deletion budget. The parity-fold proof explicitly transports isolated components to the original exterior.
