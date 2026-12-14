@@ -5,6 +5,7 @@ case "$1" in
   Order) d=dependencies/order67/lean; log=extension ;;
   Shape) d=dependencies/order67/lean; log=shape ;;
   AllTight) d=dependencies/order78; log=tight ;;
+  NoSmall) d=dependencies/order78; log=nosmall ;;
   *) exit 2 ;;
 esac
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}"
