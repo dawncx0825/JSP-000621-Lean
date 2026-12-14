@@ -13,7 +13,7 @@ theorem trapped (hg : Function.Injective g) (hd : Disjoint (row g) (verts G))
     (hc : ∀ e ∈ M, e.card ≤ 3) (h : Valid (swap g O) M a)
     (touch : ¬ a.1 ⊆ O) (sa : score M a.1 a.2 = 2)
     (co : Connected M) (os : O ⊆ G) :
-    G = O ∧ ∀ b, Valid (swap g O) M b → ¬ Disjoint a.2 b.2 := by
+    G = O ∧ G ⊆ a.1 ∧ ∀ b, Valid (swap g O) M b → ¬ Disjoint a.2 b.2 := by
   have ordinary : ∀ e ∈ G, e ∈ a.1 → e ∈ O := by
     intro e eg ea
     rcases mem_union.mp (h.1 ea) with er|eo
@@ -54,7 +54,7 @@ theorem trapped (hg : Function.Injective g) (hd : Disjoint (row g) (verts G))
       (by ext; simp [swap])
     rw [disjoint_iff_inter_eq_empty.mp (split.mono_left front),card_empty] at m
     omega
-  refine ⟨Subset.antisymm (fun _ eg => ordinary _ eg (all eg)) os,?_⟩
+  refine ⟨Subset.antisymm (fun _ eg => ordinary _ eg (all eg)) os,all,?_⟩
   intro b hb dis
   have allVert : verts M ⊆ row g ∪ a.2 := by
     rw [inter_eq_left.mpr all] at front

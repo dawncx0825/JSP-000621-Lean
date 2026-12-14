@@ -81,7 +81,7 @@ theorem move (d : Markable K O) (r : Reserved (K \ O) O J)
   refine d.move r ht bg bo (S := {T g,E g}) (R := R g)
     (by rw [insert_union,singleton_union];exact eq.symm) res sg
     (apart fresh) cl co (critical hg fresh hn tv ev cr) ?_ (grid_degree hg)
-    ?_ ce ?_ ?_
+    ?_ ?_ ce ?_ ?_
   · intro e hi l hl
     have hm := mem_of_mem_erase hi
     have v := reserved_vertices r e hm
@@ -105,6 +105,28 @@ theorem move (d : Markable K O) (r : Reserved (K \ O) O J)
   · rw [support]
     exact union_subset_union (Subset.refl _) (union_subset
       (fun _ h => mem_verts_of_mem tm h) (fun _ h => mem_verts_of_mem es h))
+  · intro F fo y yf dy lim
+    have out : y ∉ T g := by
+      intro hy
+      have bad := card_le_one.mp (show (K.filter (y ∈ ·)).card ≤ 1 from dy.le)
+        _ (mem_filter.mpr ⟨(mem_sdiff.mp ht).1,hy⟩) _ (mem_filter.mpr ⟨d.sub fo,yf⟩)
+      exact (mem_sdiff.mp ht).2 (bad.symm ▸ fo)
+    have nr := disjoint_right.mp hd (mem_verts_of_mem (d.sub fo) yf)
+    have fne : F ≠ E g := by
+      intro same
+      rw [same] at lim
+      have sub : ({g 3,g 4} : Finset α) ⊆ T g ∩ E g := by
+        simp [insert_subset_iff,T,E]
+      have n := card_le_card sub
+      rw [card_pair (hg.ne (by decide))] at n
+      omega
+    have no : y ∉ E g := by
+      intro hy
+      exact fne (card_le_one.mp (show (K.filter (y ∈ ·)).card ≤ 1 from dy.le)
+        _ (mem_filter.mpr ⟨d.sub fo,yf⟩) _ (mem_filter.mpr ⟨es,hy⟩))
+    refine ⟨mem_erase.mpr ⟨fne,fo⟩,?_⟩
+    rw [support]
+    exact fun h => (mem_union.mp h).elim nr (fun m => (mem_union.mp m).elim out no)
   · intro a va sa ta b vb sb tb dis
     exact disjoint_left.mp (va.disjoint_base vb dis h3) (aux va sa ta).2 (aux vb sb tb).2
   intro a va sa ta

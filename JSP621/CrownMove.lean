@@ -32,7 +32,7 @@ theorem move (d : Markable K O) (r : Reserved (K \ O) O J)
   refine d.move r ht os (Subset.refl _) (S := {T g}) (R := R g)
     (by rw [singleton_union];exact eq.symm) res (disjoint_singleton_left.mpr (notMem_erase _ _))
     (apart fresh) cl co (critical hg fresh hn (notMem_erase _ _) cr) ?_ (grid_degree hg)
-    ?_ (by have ce := counts hg fresh hn (notMem_erase _ _) cr; rw [eq] at ce; exact ce) ?_ ?_
+    ?_ ?_ (by have ce := counts hg fresh hn (notMem_erase _ _) cr; rw [eq] at ce; exact ce) ?_ ?_
   · intro e he f hf
     have v := reserved_vertices r e (mem_of_mem_erase he)
     have no := disjoint_right.mp (hd.mono_right v)
@@ -49,6 +49,14 @@ theorem move (d : Markable K O) (r : Reserved (K \ O) O J)
     exact avoiding_pair len (fun h => no h (by simp [row])) (free _ he).2
   · rw [support]
     exact union_subset_union (Subset.refl _) (fun _ h => mem_verts_of_mem (mem_sdiff.mp ht).1 h)
+  · intro F fo y yf dy lim
+    have out : y ∉ T g := by
+      intro hy
+      have bad := card_le_one.mp (show (K.filter (y ∈ ·)).card ≤ 1 from dy.le)
+        _ (mem_filter.mpr ⟨(mem_sdiff.mp ht).1,hy⟩) _ (mem_filter.mpr ⟨d.sub fo,yf⟩)
+      exact (mem_sdiff.mp ht).2 (bad.symm ▸ fo)
+    have nr := disjoint_right.mp hd (mem_verts_of_mem (d.sub fo) yf)
+    exact ⟨fo,by rw [support];exact fun h => (mem_union.mp h).elim nr out⟩
   · intro a va _ ta b vb _ tb
     have oa := touched hg (hd.mono_right (verts_mono d.sub))
       (fun _ h => (cl.1.1.card3 _ h).le) (show Valid (swap g O) (swap g O) a from
