@@ -435,3 +435,12 @@ import JSP621
 #print axioms JSP621.Score.SharedRow.frame
 #print axioms JSP621.Score.SharedRow.no_frame
 #print axioms JSP621.Score.SharedRow.not_cubic
+#print axioms JSP621.Score.SharedRow.hub_more
+#print axioms JSP621.Score.SharedRow.hub_slots
+#print axioms JSP621.Score.SharedRow.no_double
+#print axioms JSP621.Score.SharedRow.extra_piece
+#print axioms JSP621.Score.SharedRow.hub_plain
+#print axioms JSP621.Score.SharedRow.hub_normal
+#print axioms JSP621.Score.SharedRow.hub_cubic
+#print axioms JSP621.Score.SharedRow.high_hub
+#print axioms JSP621.Score.four_hub_of_failure
