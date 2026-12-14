@@ -15,3 +15,5 @@ public import JSP621.ScoreTransfer
 public import JSP621.WeakReduction
 public import JSP621.TieReduction
 public import JSP621.LeafRetain
+public import JSP621.NoDouble
+public import JSP621.Demand

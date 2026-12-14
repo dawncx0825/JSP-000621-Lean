@@ -14,6 +14,9 @@ The target is defined in [Definitions](JSP621/Definitions.lean). The [statement 
 |Empty and arbitrary inputs, complement equivalence, connected minimal failures, midpoint saturation|Arithmetic, Reduction, Midpoints|
 |Forbidden configurations, strict matching, critical systems, block tables, finite link and overlap arguments, rank and column lemmas|[Inventory](research/LEMMA_INVENTORY.md) and [finite coverage](research/FINITE.md)|
 |Necessary local obstruction and a sparse extension for each specified pair under explicit boundary hypotheses|Local, TwoContacts, Insertion, Splice|
+|Numerical reduction, mixed-edge degree budget and the four remaining obstruction cases|[Reduction and open steps](research/REDUCTION.md)|
+|14-point equality case, all 143 minimum covers, local exclusion through order 14 and order-17 charts|ExampleResult, optional NoSmall, SmallCore and NextCore|
+|Leaf substitution, saturation and opposed placements under the earlier defective-pair hypothesis|[NoDouble](JSP621/NoDouble.lean)|
 |An actual counterexample to a tempting local insertion lemma|[Barrier](research/BARRIER.md)|
 |All N≤68 except 56 and 65 satisfy the proportional bound. Necessary structure at the two remaining orders|Optional Order and Shape|
 |For every N≥26 there is a Sidon subset with 11 times its size at least 6N+5. Zero I11 slack implies the 5/9 bound at every order|Optional AllTight|

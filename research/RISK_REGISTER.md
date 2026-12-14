@@ -4,7 +4,7 @@
 |---|---|
 |Missing lower bound|The only full-range lower ratio certified here remains 6/11. The equality and five_ninths_admissible are missing. Do not submit.|
 |Marks and simultaneous minima|The linked prescriptions in §§3–4 are needed to realize capacities in §5. A separate witness for each point does not suffice. Preserve labels and ambient isolated vertices across replacements.|
-|Two-contact obstruction|The sparse insertion theorem needs an unavailable pool containing the boundary. Even a sparse, linear extension can create F. See BARRIER.md. The 14-point example is exploratory.|
+|Two-contact obstruction|The sparse insertion theorem needs an unavailable pool containing the boundary. Even a sparse, linear extension can create F. See BARRIER.md. The 14-point example is now verified. At P = 2 the class-Q placement argument still needs earlier defective pairs.|
 |Degree saturation and terminal cases|The finite labels, rank and column lemmas have hypotheses. General relabeling and the structural dichotomies producing those hypotheses remain open, including §§6–15.|
 |Scope of finite checks|No conclusion outside an explicit cardinality range follows from checking the finite input sizes. Neither 56 nor 65 has been resolved here. The author's Python run verifies its own tables only.|
 |Realizability and minimality|Deleting selected AP edges need not leave an induced AP family. Use hereditary Q conditions on subfamilies. Replacements require minimization over all Q, or an independent realization argument.|
