@@ -12,8 +12,23 @@ open E757 PA757 Finset Packing
 variable {α : Type*} [DecidableEq α] {H K A B C : System α}
   {Q : Finset (Occ α)} {x : α} {c : System α → ℕ}
 
+private theorem LeafHit.strict_at (leaf : LeafHit H C) (h : EssentialStage H x) (rob : Robust H)
+    (s : C ⊆ del H {x}) (r : Critical C) (co : Connected C)
+    {k : ℕ} (sh : Sharp H C k) :
+    6 * value unitCost C < 2 * ((incidences H C).card : ℤ) + 3 * k := by
+  obtain ⟨Q,hq⟩ := exists_maximizing H C
+  have num := (h.ih C s r co Q hq).1.resolve_right
+    (fun a => leaf.incompatible (h.adm.mono s) a.2.2)
+  have pos := leaf.free.contact_lt rob (s.trans (del_subset _ _)) hq
+  have cnt : amount C Q ≤ 2 * Q.card := total_le_twice C Q Prod.fst Prod.snd
+  unfold excess at num
+  apply lt_of_le_of_ne sh.2.2.1
+  intro tie
+  have := (sh.2.2.2 tie).1
+  omega
+
 private theorem choose_positions {e : Finset α} {I J : Finset α}
-    (ha : InA H) (_he : e ∈ H) (few : (e ∩ verts B).card ≤ 2)
+    (ha : IsL3 H) (_he : e ∈ H) (few : (e ∩ verts B).card ≤ 2)
     (i : I ⊆ verts B) (j : J ⊆ verts B) (dis : Disjoint I J)
     (hi : 3 ≤ (positions (H \ B) I).card) (hj : 3 ≤ (positions (H \ B) J).card) :
     ∃ p ∈ positions (H \ B) I, ∃ q ∈ positions (H \ B) J,
@@ -54,17 +69,17 @@ private theorem choose_positions {e : Finset α} {I J : Finset α}
   have le : (positions {p.1,e} (verts B)).card ≤ 5 := by
     rw [positions,card_sigma,sum_pair pe]
     have := card_le_card (inter_subset_left (s₁:=p.1) (s₂:=verts B))
-    have := ha.1.card3 p.1 (mem_sdiff.mp (mem_sigma.mp hp).1).1
+    have := ha.card3 p.1 (mem_sdiff.mp (mem_sigma.mp hp).1).1
     omega
   omega
 
-private theorem double_cover (h : FirstQ H) (s : B ⊂ H) (co : Connected B) (cr : Critical B)
+private theorem double_cover (h : EssentialStage H x) (s : B ⊂ H) (sc : B ⊆ del H {x}) (co : Connected B) (cr : Critical B)
     (rob : Robust H) (high : value unitCost B = 3) (small : (incidences H B).card ≤ 7)
     {e : Finset α} (he : e ∈ H) (few : (e ∩ verts B).card ≤ 2)
     (card : ((links H B).erase e).card = 3) :
     ∃ T, IsTauSet B T ∧ IsTransversal ((links H B).erase e) T := by
   obtain ⟨Q,hq⟩ := exists_maximizing H B
-  have num := h.ih B s cr co Q hq
+  have num := h.ih B sc cr co Q hq
   have le := num.1.resolve_right (by intro h;omega)
   have bud := rob.budget s.1 hq
   have count : amount B Q ≤ 2 * Q.card := total_le_twice B Q Prod.fst Prod.snd
@@ -79,7 +94,7 @@ private theorem double_cover (h : FirstQ H) (s : B ⊂ H) (co : Connected B) (cr
   have hb : b ∈ Q := by rw [eq];simp
   have va := hq.1.1 a ha
   have vb := hq.1.1 b hb
-  obtain ⟨p,hp,q,hq',pe,qe,pq⟩ := choose_positions h.cl.1 he few va.support vb.support
+  obtain ⟨p,hp,q,hq',pe,qe,pq⟩ := choose_positions h.lin he few va.support vb.support
     (hq.1.2 ha hb ab) (rob.intact s.1 va (full _ ha)) (rob.intact s.1 vb (full _ hb))
   have hm : ({p.1,q.1} : System α) ⊆ (links H B).erase e := by
     rw [link_positions]
@@ -92,8 +107,7 @@ private theorem double_cover (h : FirstQ H) (s : B ⊂ H) (co : Connected B) (cr
     (show ((links H B).erase e \ {p.1,q.1}).card = 1 by omega)
   have hg : g ∈ (links H B).erase e \ {p.1,q.1} := by rw [eg];simp
   obtain ⟨z,hz⟩ := (mem_filter.mp (mem_of_mem_erase (mem_sdiff.mp hg).1)).2
-  obtain ⟨P,hmx⟩ := exists_maximizing H H
-  have st := (h.step hmx).restrict_step s cr co hq
+  have st := h.step sc cr co hq
   obtain ⟨T,ht,hit⟩ := st.two_arbitrary st.pairs gap2 st.hp.1 ha hb ab (full _ ha) (full _ hb)
     (mem_inter.mp (mem_sigma.mp hp).2).2 (mem_inter.mp (mem_sigma.mp hq').2).2
     (mem_inter.mp hz).2
@@ -109,29 +123,29 @@ private theorem double_cover (h : FirstQ H) (s : B ⊂ H) (co : Connected B) (cr
   rw [lg]
   exact ⟨z,mem_inter.mpr ⟨(mem_inter.mp hz).1,hit (by simp)⟩⟩
 
-theorem P3Cut.link_min (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+theorem P3Cut.link_min_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (hc : C ∈ comps K) : c C < (links H C).card := by
-  have := d.matching h hx {C} (singleton_subset_iff.mpr hc) (singleton_nonempty _)
+  have := d.matching_at h hx {C} (singleton_subset_iff.mpr hc) (singleton_nonempty _)
   rwa [sum_singleton,singleton_biUnion] at this
 
-theorem P3Cut.pos_min (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+theorem P3Cut.pos_min_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (hc : C ∈ comps K) : c C < (incidences H C).card :=
-  (d.link_min h hx hc).trans_le (links_le_positions H C)
+  (d.link_min_at h hx hc).trans_le (links_le_positions H C)
 
-private theorem P3Cut.split_absurd (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+private theorem P3Cut.split_absurd (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3)
     (eq : comps K = {A,B}) (ne : A ≠ B) (one : c A = 1) (two : c B = 2)
     (high : value unitCost B = 3) (small : (incidences H B).card ≤ 7) : False := by
   have ha : A ∈ comps K := by rw [eq];simp
   have hb : B ∈ comps K := by rw [eq];simp
-  have kn := (h.cl.1.mono (d.strict hx).1).edges_nonempty
-  obtain ⟨count,all,_⟩ := d.sat h hx sat
+  have kn := (h.adm.mono d.sub).edges_nonempty
+  obtain ⟨count,all,_⟩ := d.sat_at h hx sat
   rw [eq,biUnion_insert,singleton_biUnion] at all
-  have low := d.link_min h hx hb
+  have low := d.link_min_at h hx hb
   have sub : links H B ⊆ H \ K := all ▸ subset_union_right
   have pick : ∃ e ∈ links H A, (links H B).erase e = (H \ K).erase e := by
     by_cases rev : H \ K ⊆ links H B
-    · have each := d.link_min h hx ha
+    · have each := d.link_min_at h hx ha
       obtain ⟨e,he⟩ := card_pos.mp (show 0 < (links H A).card by omega)
       exact ⟨e,he,by rw [Subset.antisymm sub rev]⟩
     obtain ⟨e,he⟩ := sdiff_nonempty.mpr rev
@@ -148,16 +162,17 @@ private theorem P3Cut.split_absurd (d : P3Cut H x K c) (h : FirstQ H) (hx : x �
   have few : (e ∩ verts B).card ≤ 2 := by
     have less := card_lt_card (show e ∩ verts B ⊂ e from
       ⟨inter_subset_left,fun h => zb (mem_inter.mp (h (mem_inter.mp hz).1)).2⟩)
-    rw [h.cl.1.1.card3 e eh] at less
+    rw [h.lin.card3 e eh] at less
     omega
   obtain ⟨T,ht,hit⟩ := double_cover h (lt_of_le_of_lt (isClosedIn_of_mem_comps hb).1 (d.strict hx))
-    (component_connected kn hb) (d.critical.component kn hb) rob high small eh few
+    ((isClosedIn_of_mem_comps hb).1.trans d.sub) (component_connected kn hb)
+    (d.critical.component kn hb) rob high small eh few
     (by rw [erase,card_erase_of_mem ek,count])
   rw [erase] at hit
   obtain ⟨S,hs,sz⟩ := (d.critical.component kn ha).available
     (fun _ he => kn _ ((isClosedIn_of_mem_comps ha).1 he)) (mem_inter.mp hz).2
   let U := fun D : System α => if D = A then S else T
-  apply d.no_cover h hx (U:=U)
+  apply d.no_cover_at h hx (U:=U)
   · intro D hd
     rw [eq,mem_insert,mem_singleton] at hd
     rcases hd with rfl|rfl
@@ -169,33 +184,33 @@ private theorem P3Cut.split_absurd (d : P3Cut H x K c) (h : FirstQ H) (hx : x �
     exact ⟨A,ha,z,mem_inter.mpr ⟨(mem_inter.mp hz).1,by simpa [U] using sz⟩⟩
   exact ⟨B,hb,by simpa [U,ne.symm] using hit g (mem_erase.mpr ⟨ge,hg⟩)⟩
 
-private theorem P3Cut.split (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+private theorem P3Cut.split (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3)
     (eq : comps K = {A,B}) (ne : A ≠ B) (one : c A = 1) (two : c B = 2)
     (value4 : value unitCost K = 4) : False := by
   have ha : A ∈ comps K := by rw [eq];simp
   have hb : B ∈ comps K := by rw [eq];simp
-  have kn := (h.cl.1.mono (d.strict hx).1).edges_nonempty
-  obtain ⟨_,_,cnt,leaf⟩ := d.sat h hx sat
+  have kn := (h.adm.mono d.sub).edges_nonempty
+  obtain ⟨_,_,cnt,leaf⟩ := d.sat_at h hx sat
   have vals := value_sum unitCost kn
   have pos := positions_bound H K
   rw [eq,sum_pair ne] at vals pos
   have sa := (d.sharp A ha).2.2.1
   have sb := (d.sharp B hb).2.2.1
-  have la := d.pos_min h hx ha
-  have lb := d.pos_min h hx hb
+  have la := d.pos_min_at h hx ha
+  have lb := d.pos_min_at h hx hb
   have force : 2 ≤ value unitCost A → 6 ≤ (incidences H A).card := by
     intro high
-    exact (d.single h hx rob sat ha one high (by omega)).2.1.ge
+    exact (d.single_at h hx rob sat ha one high (by omega)).2.1.ge
   have strict : (incidences H A).card = 6 → value unitCost A = 2 →
       6 * value unitCost B < 2 * ((incidences H B).card : ℤ) + 6 := by
     intro i6 p2
-    have na := (d.single h hx rob sat ha one (by omega) i6.le).2.2
+    have na := (d.single_at h hx rob sat ha one (by omega) i6.le).2.2
     obtain ⟨D,hd,hD⟩ := d.leaf (leaf (by omega))
     rw [eq,mem_insert,mem_singleton] at hd
     rcases hd with rfl|rfl
     · exact (na hD).elim
-    have := hD.strict h rob (lt_of_le_of_lt (isClosedIn_of_mem_comps hb).1 (d.strict hx))
+    have := hD.strict_at h rob ((isClosedIn_of_mem_comps hb).1.trans d.sub)
       (d.critical.component kn hb) (component_connected kn hb) (d.sharp _ hb)
     omega
   obtain ⟨_,high,_,small⟩ := P3.split_values
@@ -206,7 +221,7 @@ private theorem P3Cut.split (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts
   exact d.split_absurd h hx rob sat eq ne one two high (by omega)
 
 /-- The two four-link rows are impossible. -/
-theorem P3Cut.no_sat (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+theorem P3Cut.no_sat_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3) : False := by
   have value4 : value unitCost K = 4 := by
     rcases d.cases with h|h|h <;> omega
@@ -228,8 +243,8 @@ theorem P3Cut.no_sat (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
   have ha : A ∈ comps K := by rw [eq];simp
   have hb : B ∈ comps K := by rw [eq];simp
   have hc : C ∈ comps K := by rw [eq];simp
-  have kn := (h.cl.1.mono (d.strict hx).1).edges_nonempty
-  have count := (d.sat h hx sat).2.2.1
+  have kn := (h.adm.mono d.sub).edges_nonempty
+  have count := (d.sat_at h hx sat).2.2.1
   have vals := value_sum unitCost kn
   have pos := positions_bound H K
   have slots := sat
@@ -237,24 +252,42 @@ theorem P3Cut.no_sat (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
   have ca := (d.sharp A ha).1
   have cb := (d.sharp B hb).1
   have cc := (d.sharp C hc).1
-  have la := d.pos_min h hx ha
-  have lb := d.pos_min h hx hb
-  have lc := d.pos_min h hx hc
+  have la := d.pos_min_at h hx ha
+  have lb := d.pos_min_at h hx hb
+  have lc := d.pos_min_at h hx hc
   exact P3.three_singles (p:=value unitCost A) (q:=value unitCost B) (r:=value unitCost C)
     (i:=(incidences H A).card) (k:=(incidences H B).card) (l:=(incidences H C).card)
     (by omega) (by omega) (by omega) (by omega) (by omega)
-    (fun p => by have := d.single h hx rob sat ha (by omega) p (by omega); omega)
-    (fun p => by have := d.single h hx rob sat hb (by omega) p (by omega); omega)
-    (fun p => by have := d.single h hx rob sat hc (by omega) p (by omega); omega)
+    (fun p => by have := d.single_at h hx rob sat ha (by omega) p (by omega); omega)
+    (fun p => by have := d.single_at h hx rob sat hb (by omega) p (by omega); omega)
+    (fun p => by have := d.single_at h hx rob sat hc (by omega) p (by omega); omega)
 
-theorem P3Cut.clean (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+theorem P3Cut.clean_at (d : P3Cut H x K c) (h : EssentialStage H x) (hx : x ∈ verts H)
     (rob : Robust H) :
     deg H x = 3 ∧ K = del H {x} ∧ 1 ≤ ∑ C ∈ comps K, c C ∧
       (∑ C ∈ comps K, c C) ≤ 2 ∧ value unitCost K = 2 := by
   rcases d.cases with h'|h'|h'
-  · exact (d.no_sat h hx rob h'.2.2.1).elim
-  · exact (d.no_sat h hx rob h'.2.2.1).elim
+  · exact (d.no_sat_at h hx rob h'.2.2.1).elim
+  · exact (d.no_sat_at h hx rob h'.2.2.1).elim
   exact h'
+
+theorem P3Cut.link_min (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+    (hc : C ∈ comps K) : c C < (links H C).card :=
+  d.link_min_at (h.stage hx) hx hc
+
+theorem P3Cut.pos_min (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+    (hc : C ∈ comps K) : c C < (incidences H C).card :=
+  d.pos_min_at (h.stage hx) hx hc
+
+theorem P3Cut.no_sat (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+    (rob : Robust H) (sat : ∑ C ∈ comps K, c C = 3) : False :=
+  d.no_sat_at (h.stage hx) hx rob sat
+
+theorem P3Cut.clean (d : P3Cut H x K c) (h : FirstQ H) (hx : x ∈ verts H)
+    (rob : Robust H) :
+    deg H x = 3 ∧ K = del H {x} ∧ 1 ≤ ∑ C ∈ comps K, c C ∧
+      (∑ C ∈ comps K, c C) ≤ 2 ∧ value unitCost K = 2 :=
+  d.clean_at (h.stage hx) hx rob
 
 theorem FirstQ.p3_subcubic (h : FirstQ H) (z : Blank H) (eq : value unitCost H = 3)
     (x : α) (hx : x ∈ verts H) : deg H x ≤ 3 := by
