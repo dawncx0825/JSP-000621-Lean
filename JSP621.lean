@@ -6,4 +6,4 @@ public import JSP621.Columns
 public import JSP621.CubicExceptions
 public import JSP621.TwoContacts
 public import JSP621.Insertion
-public import JSP621.OverlapCoverage
+public import JSP621.OverlapReduction

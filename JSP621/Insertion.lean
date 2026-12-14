@@ -88,3 +88,32 @@ theorem LeastQ.two_contacts (h : LeastQ H) {k : Fin 3} {g : ℕ → α}
   obtain ⟨f,hf,hx⟩ := hut x hx
   exact Block.weak_two_unavailable h.2.1 h.mini hg hb hc hf hx
 end JSP621
+
+namespace JSP621.Block
+open Finset E757 PA757
+variable {α : Type*} [DecidableEq α] {H : System α} {k : Fin 3}
+    {g : ℕ → α} {x y : α}
+
+/-- Any second unavailable exterior point misses an edge at an unavailable point.
+The quantifier includes other unavailable points. -/
+theorem weak_two_separate (ha : InA H) (bad : 4 * (verts H).card < 9 * tau H)
+    (mini : ∀ K ⊂ H, 9 * tau K ≤ 4 * (verts K).card)
+    (hg : Set.InjOn g ↑interior) (hb : edges k g ⊆ H)
+    (hcard : (contacts H k g).card = 2)
+    (hx : x ∈ verts H \ inside g) (hy : y ∈ verts H \ inside g) (hne : x ≠ y)
+    (hu : ¬ Available (del H (inside g)) x)
+    (hu' : ¬ Available (del H (inside g)) y) :
+    ∃ e ∈ del H (inside g), x ∈ e ∧ y ∉ e := by
+  obtain ⟨U, hU, hyU⟩ := weak_two_available_after ha bad mini hg hb hcard hx hy hne hu
+  have har := ha.mono (del_subset H (inside g))
+  have ht := tau_del_of_forced har.edges_nonempty (y := x)
+    (fun T hT hm => hu ⟨T,hT,hm⟩)
+  by_contra! cover
+  apply hu'
+  refine ⟨U,⟨?_,hU.2.trans ht⟩,hyU⟩
+  intro e he
+  by_cases hh : x ∈ e
+  · exact ⟨y,mem_inter.mpr ⟨cover e he hh,hyU⟩⟩
+  exact hU.1 e (mem_filter.mpr ⟨he, by simpa using hh⟩)
+
+end JSP621.Block

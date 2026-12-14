@@ -66,3 +66,5 @@ import JSP621
 #print axioms JSP621.Obstruction.Overlap.coverage
 #print axioms JSP621.Obstruction.Overlap.check_F
 #print axioms JSP621.Obstruction.Overlap.check_Q
+#print axioms JSP621.Obstruction.Overlap.normalized
+#print axioms JSP621.Block.weak_two_separate
