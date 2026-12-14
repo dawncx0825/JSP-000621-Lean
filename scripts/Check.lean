@@ -287,3 +287,16 @@ import JSP621
 #print axioms JSP621.Score.Circuit.no_near_low
 #print axioms JSP621.Score.Circuit.propagate
 #print axioms JSP621.Score.Circuit.three_low
+#print axioms JSP621.Score.FailedThree.shared_isolates
+#print axioms JSP621.Score.Copy.join_K
+#print axioms JSP621.Score.Copy.overlap
+#print axioms JSP621.Score.exterior_lower
+#print axioms JSP621.Score.exterior_upper
+#print axioms JSP621.Score.exterior_tight
+#print axioms JSP621.Score.Joint.no_boundary
+#print axioms JSP621.Score.Joint.blank
+#print axioms JSP621.Score.Circuit.compatible
+#print axioms JSP621.Score.Circuit.shell_of_joint
+#print axioms JSP621.Score.CubicShell.arm_count
+#print axioms JSP621.Score.Circuit.exterior_lower
+#print axioms JSP621.Score.PortCut.shape
