@@ -65,3 +65,14 @@ public import JSP621.DuoCritical
 public import JSP621.DuoBlank
 public import JSP621.DuoFinish
 public import JSP621.TwoCases
+public import JSP621.RestoreTab
+public import JSP621.TerminalShortBase
+public import JSP621.TerminalShort
+public import JSP621.SideCharge
+public import JSP621.ShortSide
+public import JSP621.ShortBill
+public import JSP621.ShortOld
+public import JSP621.ShortPack
+public import JSP621.ShortFinish
+public import JSP621.TerminalTriple
+public import JSP621.TerminalFree

@@ -252,3 +252,8 @@ import JSP621
 #print axioms JSP621.Merge.no_three
 #print axioms JSP621.Score.two_cases_of_failure
 #print axioms JSP621.Score.target_of_two_cases
+#print axioms JSP621.Score.Short.impossible
+#print axioms JSP621.Score.Terminal.once
+#print axioms JSP621.Score.Terminal.insertion
+#print axioms JSP621.Score.Terminal.triple
+#print axioms JSP621.Score.forced_triples
