@@ -358,3 +358,11 @@ import JSP621
 #print axioms JSP621.Score.Five.three_ports
 #print axioms JSP621.Score.Five.model_count
 #print axioms JSP621.Score.Five.model_rigid
+#print axioms JSP621.Score.FiveFrame.normalize
+#print axioms JSP621.Score.Five.pair_short
+#print axioms JSP621.Score.Five.pair_cross
+#print axioms JSP621.Score.Five.model_sum
+#print axioms JSP621.Score.Five.model_final
+#print axioms JSP621.Score.FiveFrame.model_bad
+#print axioms JSP621.Score.FiveFrame.host
+#print axioms JSP621.Score.FiveHost.normalize

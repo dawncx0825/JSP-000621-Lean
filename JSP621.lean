@@ -236,3 +236,11 @@ public import JSP621.FiveParts
 public import JSP621.FiveCount
 public import JSP621.FiveCost
 public import JSP621.FiveTwo
+public import JSP621.PairCut
+public import JSP621.PairCutSum
+public import JSP621.FivePerfect
+public import JSP621.FiveDoublePair
+public import JSP621.FiveModelSide
+public import JSP621.FiveModelSum
+public import JSP621.FiveModelFinal
+public import JSP621.FiveBad
