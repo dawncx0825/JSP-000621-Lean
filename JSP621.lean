@@ -93,3 +93,11 @@ public import JSP621.TriangleSparse
 public import JSP621.TriangleCost
 public import JSP621.TriangleLift
 public import JSP621.TriangleBound
+public import JSP621.MixContact
+public import JSP621.MixSum
+public import JSP621.MixWitness
+public import JSP621.MixPrelude
+public import JSP621.MixChoice
+public import JSP621.MixDense
+public import JSP621.MixSpecial
+public import JSP621.MixFinish

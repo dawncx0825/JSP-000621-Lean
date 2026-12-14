@@ -268,3 +268,5 @@ import JSP621
 #print axioms JSP621.Triangle.connected
 #print axioms JSP621.Triangle.same_score
 #print axioms JSP621.Triangle.bound
+#print axioms JSP621.Score.MixedEnds.impossible
+#print axioms JSP621.Score.FirstQ.positive_triple
