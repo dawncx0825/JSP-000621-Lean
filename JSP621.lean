@@ -28,3 +28,7 @@ public import JSP621.P3
 public import JSP621.P3Geometry
 public import JSP621.RawPairs
 public import JSP621.ThreeLinks
+public import JSP621.Terminal
+public import JSP621.ThreeBoundary
+public import JSP621.MergeClass
+public import JSP621.P3Reserve

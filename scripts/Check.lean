@@ -220,3 +220,10 @@ import JSP621
 #print axioms JSP621.Score.FirstQ.three_contacts
 #print axioms JSP621.Score.Step.two_arbitrary
 #print axioms JSP621.Score.TightCut.three_links
+#print axioms JSP621.Score.FirstQ.terminal
+#print axioms JSP621.Score.FirstQ.leaf_delete
+#print axioms JSP621.Score.FirstQ.leaf_outside
+#print axioms JSP621.Score.FirstQ.positive_boundary
+#print axioms JSP621.Score.FirstQ.p3_delete
+#print axioms JSP621.Merge.Geometry.closed
+#print axioms JSP621.Merge.same_type_impossible

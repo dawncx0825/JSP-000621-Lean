@@ -7,3 +7,12 @@ dependencies/
 .DS_Store
 __pycache__/
 verification/pr5819.json
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.bundle
+*.zip
+*.tgz
+private/
