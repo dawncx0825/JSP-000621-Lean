@@ -345,3 +345,16 @@ import JSP621
 #print axioms JSP621.Score.FirstQ.five_only
 #print axioms JSP621.Score.five_of_failure
 #print axioms JSP621.Score.target_of_five
+#print axioms JSP621.Score.FirstQ.prior_exception
+#print axioms JSP621.Score.Copy.rim_robust
+#print axioms JSP621.Score.FiveFrame.rim_robust
+#print axioms JSP621.Score.FiveFrame.classify
+#print axioms JSP621.Score.FiveFrame.no_opposite
+#print axioms JSP621.Score.FiveFrame.no_near
+#print axioms JSP621.Score.Five.pair_aggregate
+#print axioms JSP621.Score.Five.pair_split
+#print axioms JSP621.Score.Five.model_transfer
+#print axioms JSP621.Score.Five.model_charge
+#print axioms JSP621.Score.Five.three_ports
+#print axioms JSP621.Score.Five.model_count
+#print axioms JSP621.Score.Five.model_rigid
