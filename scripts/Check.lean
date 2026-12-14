@@ -68,3 +68,8 @@ import JSP621
 #print axioms JSP621.Obstruction.Overlap.check_Q
 #print axioms JSP621.Obstruction.Overlap.normalized
 #print axioms JSP621.Block.weak_two_separate
+#print axioms JSP621.Exterior.sparse_insert
+#print axioms JSP621.Exterior.rank_pair
+#print axioms JSP621.Exterior.extend_pair
+#print axioms JSP621.Exterior.boundary_rank
+#print axioms JSP621.LeastQ.blocked_extension
