@@ -244,3 +244,14 @@ public import JSP621.FiveModelSide
 public import JSP621.FiveModelSum
 public import JSP621.FiveModelFinal
 public import JSP621.FiveBad
+public import JSP621.FiveColour
+public import JSP621.FiveColourInsert
+public import JSP621.FiveSeparation
+public import JSP621.FiveRejoin
+public import JSP621.FiveSideGap
+public import JSP621.FiveOverlap
+public import JSP621.FiveRank
+public import JSP621.FiveMirror
+public import JSP621.FiveOne
+public import JSP621.WitnessRank
+public import JSP621.Realized

@@ -366,3 +366,8 @@ import JSP621
 #print axioms JSP621.Score.FiveFrame.model_bad
 #print axioms JSP621.Score.FiveFrame.host
 #print axioms JSP621.Score.FiveHost.normalize
+#print axioms JSP621.Score.FiveHost.disjoint_arms
+#print axioms JSP621.Score.FiveFrame.joint_rank
+#print axioms JSP621.Score.FiveFrame.no_single
+#print axioms JSP621.Score.FiveHost.both_disjoint
+#print axioms JSP621.Exterior.Realized.triple
