@@ -381,3 +381,15 @@ import JSP621
 #print axioms JSP621.Exterior.Six.only_one
 #print axioms JSP621.Exterior.Six.contracted
 #print axioms JSP621.Exterior.Six.clean_rotation
+#print axioms JSP621.Score.GridData.split
+#print axioms JSP621.Score.FiveFrame.grid_build
+#print axioms JSP621.Score.FiveFrame.no_rectangle
+#print axioms JSP621.Score.FiveHost.board
+#print axioms JSP621.Score.Board.triple
+#print axioms JSP621.Score.Board.span
+#print axioms JSP621.Score.Board.letters
+#print axioms JSP621.Score.FiveHost.no_twin
+#print axioms JSP621.Score.FiveHost.meet
+#print axioms JSP621.Score.FiveHost.column
+#print axioms JSP621.Score.CleanColumn.tau_hit
+#print axioms JSP621.Score.CleanColumn.value_core

@@ -268,3 +268,16 @@ public import JSP621.RimRank
 public import JSP621.RimCoincidence
 public import JSP621.RimContract
 public import JSP621.RimClean
+public import JSP621.GridData
+public import JSP621.GridFees
+public import JSP621.GridPiece
+public import JSP621.GridSum
+public import JSP621.GridLetters
+public import JSP621.GridBuild
+public import JSP621.GridSeparate
+public import JSP621.CleanColumn
+public import JSP621.ColumnShape
+public import JSP621.RimBoard
+public import JSP621.RimLow
+public import JSP621.RimHigh
+public import JSP621.RimMeet
