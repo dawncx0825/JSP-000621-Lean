@@ -39,3 +39,13 @@ For an exposed seven-point interior and |T| ≤ 3 this is impossible if K is non
 ## Checks
 
 The pinned project built `JSP621.BlockDrop`, including `JSP621.Critical`, `JSP621.Induction` and `JSP621.Potential`, on Lean 4.37.0-rc2. Direct axiom checks on `Block.drop`, `Block.saving`, `Block.defective`, `Block.two_forces_ends`, `Critical.twice_tau`, `Critical.cutFree`, `strong9_of_pieces`, `FirstFailure.no_scored`, `Packing.charges`, `Packing.score_loss`, `Packing.contact_budget`, `Accounting.deletion`, `Accounting.replacement`, `Accounting.sharper`, `Accounting.cubic_deletion` and `Accounting.degree_cases` returned only propext, Classical.choice and Quot.sound. An explicit implication can have those standard axioms even when its premise remains open.
+
+## Direct two-contact argument for the proportional bound
+
+`TwoContacts.lean` uses minimality for 9τ ≤ 4n on strict edge subfamilies of H. In contrast, `FirstFailure` above uses 9τ + 2 ≤ 4n. Let I be the seven interior points of a block, R the residual after deleting I, and assume exactly two external incidences. This recovers the first part of Liu §5 in the ordinary proportional setting without an induction on marked systems.
+
+* `Block.weak_drop_lower` gives τ(H) ≥ τ(R) + 4, because 9·3 < 4·7. For any external edge f touching I, `Block.three_after_erase` covers what was removed except f using three interior points. Paying one more gives equality in `Block.weak_two_drop`. Every point of f is unavailable in R (`Block.weak_two_unavailable`). At least one enabling end is also unavailable (`Block.weak_two_end`), by the two-point prescription table.
+* `Block.weak_two_pair_drop` applies to every distinct pair x,y of exterior points, including possible isolates. Removing both from R must lower τ. Otherwise the original H could lose nine points at cost four, violating minimality since 9·4 = 4·9. In particular any equal-cost subfamily K of R omits at most one exterior point from its support (`Block.weak_two_support`).
+* `Block.weak_two_pair` gives exact loss one if x is unavailable in R. Removing x alone preserves τ, so every other exterior y then becomes available (`Block.weak_two_available_after`).
+
+These conclusions constrain the residual but do not exclude every two-contact placement. In particular, a triple on unavailable exterior vertices need not be legal to insert without checking linearity, sparsity, and F and Q exclusions.

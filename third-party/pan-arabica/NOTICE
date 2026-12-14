@@ -1,0 +1,22 @@
+A six-elevenths bound for Erdős problem 757
+Pan Arabica Systems, 2026
+
+This distribution includes Solution.lean from Amin Ouahchi's 8/15 development.
+https://github.com/aminouahchiao-lab/erdos757-eight-fifteenths/tree/c7e4f6785ac09c1636f9aaa63546f5990e16d8a7
+SHA-256  9f2ce82c3c28211e31692267b3abd3a8b8437265aa1e2dad52cd252d68b468ec
+
+Solution.lean is unchanged. Challenge.lean extracts and reorganizes definitions
+and supplies new theorem statements. Arithmetic.lean adapts the argument from
+transversals to Sidon sets. The Lake project and manifest use a new project
+name and module list. The original file header documents upstream contributions.
+
+The arithmetic predicates come from Formal Conjectures, © The Formal
+Conjectures Authors, Apache-2.0.
+https://github.com/google-deepmind/formal-conjectures/tree/f606af160664c5a10952e9a957b100a1cd45bbeb
+
+Progression lemmas and hypergraph definitions come via Ouahchi from
+Christopher Gilson and Open Problems Lab, Apache-2.0.
+https://github.com/kyleglsn22-spec/Erdos757-palomar/tree/0e256b516bda5c2f4c2b18f5b81cbc39dfc8e7c8
+https://github.com/kyleglsn22-spec/open-problems-lab
+
+See LICENSE for the text of the Apache License, Version 2.0.

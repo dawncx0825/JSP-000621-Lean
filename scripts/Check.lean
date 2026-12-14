@@ -55,3 +55,14 @@ import JSP621
 #print axioms JSP621.Block.three_contacts
 #print axioms JSP621.Exterior.Six.clean_of_witness
 #print axioms JSP621.Exterior.Five.clean_column
+#print axioms JSP621.Block.weak_two_drop
+#print axioms JSP621.Block.weak_two_unavailable
+#print axioms JSP621.Block.weak_two_pair
+#print axioms JSP621.Block.weak_two_end
+#print axioms JSP621.Block.weak_two_support
+#print axioms JSP621.leastQ_of_failure
+#print axioms JSP621.LeastQ.no_insertion
+#print axioms JSP621.LeastQ.two_contacts
+#print axioms JSP621.Obstruction.Overlap.coverage
+#print axioms JSP621.Obstruction.Overlap.check_F
+#print axioms JSP621.Obstruction.Overlap.check_Q
