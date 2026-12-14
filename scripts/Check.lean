@@ -429,3 +429,9 @@ import JSP621
 #print axioms JSP621.Score.shared_protect
 #print axioms JSP621.Score.SharedRow.shield
 #print axioms JSP621.Score.SharedRow.p_cubic
+#print axioms JSP621.Score.SharedFrame.bad
+#print axioms JSP621.Score.SharedFrame.apart
+#print axioms JSP621.Score.SharedFrame.failure
+#print axioms JSP621.Score.SharedRow.frame
+#print axioms JSP621.Score.SharedRow.no_frame
+#print axioms JSP621.Score.SharedRow.not_cubic
