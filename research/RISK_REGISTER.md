@@ -17,3 +17,5 @@ The unscored value-three branch is closed via Merge.no_three. The surviving case
 |Third-party provenance|Keep the dependency revisions, Apache texts, notices and authorship record. The upstream challenge files have placeholders and must stay outside the proof. Optional builds have overlapping module names, so use separate environments.|
 |Trust and reproducibility|The import scan stops at library boundaries. Relative leanchecker replay reuses imported environments. An all-library fresh replay, independent comparator and independent source review remain outstanding. The source zip requires network access or equivalent pinned caches.|
 |Priority and eligibility|No publicly verifiable complete commit exists for this work. Searches may miss private or new work. Recheck the catalog, pilot status, evidence, public history and permissions before any future submission.|
+
+The marked-triple estimate alone does not justify padding a binary edge. The new leaf can be an end of a scored block. The joint-demand argument must account for any such loss.
