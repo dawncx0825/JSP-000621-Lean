@@ -13,3 +13,5 @@ public import JSP621.ArmsInsert
 public import JSP621.ExampleResult
 public import JSP621.ScoreTransfer
 public import JSP621.WeakReduction
+public import JSP621.TieReduction
+public import JSP621.LeafRetain

@@ -16,6 +16,8 @@ for f in .lake/packages/pan_arabica_757/*.lean; do
   [ "$(basename "$f")" = Challenge.lean ] || cmp "$f" "dependencies/order78/$(basename "$f")"
 done
 (cd dependencies/order78 && lake exe cache get && lake build Final67)
-lake build JSP621.SmallCost
+lake build JSP621.SmallCost JSP621.WeakNumerics
 bash scripts/optional.sh AllTight
 bash scripts/optional.sh NoSmall
+bash scripts/optional.sh SmallCore
+bash scripts/optional.sh NextCore
