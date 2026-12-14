@@ -1,5 +1,7 @@
 # Attribution and provenance
 
+The circuit exterior argument in PortPair, PortReduction and CircuitFinish follows the setup of Liu §§9.1–9.3. The final reduction preserves distinct leaves and charges the remaining components in the deletion at a port. CopyOverlap and QArms formalize the intersection and rim arguments of §10.
+
 The ordinary centred expansion in Expand through ExpandFinish adapts the three-edge construction in Liu §8.3. The argument uses equal-size transport of minimality. The circuit analysis follows §9, with separate treatment of the disconnected centre deletion in §8.3.
 
 * Peilin Liu, [Five ninths for Sidon subsets of (4,5)-sets, version 1](https://github.com/peilinliu66-dev/number-theory-notes/blob/db012ce289bc6803402d1827601ba7cb976285fb/JSP-000621.pdf), 14 December 2026, [finite checks](https://github.com/peilinliu66-dev/number-theory-notes/blob/db012ce289bc6803402d1827601ba7cb976285fb/verify_621.py). Mathematical source of the proposed sharp lower bound. The manuscript acknowledges OpenAI Codex. It credits Ma and Tang, Open Problems Lab, Amin Ouahchi, Cinna Davis and GPT Astra, and the anonymous upper-bound construction. No claim here of inventing this solution. Source copies are for local study and excluded from redistribution.

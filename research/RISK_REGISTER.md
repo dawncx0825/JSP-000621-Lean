@@ -1,5 +1,7 @@
 # Open risks in priority order
 
+CircuitFinish depends on Joint for smaller admissible systems. The exterior with separate leaf endpoints might lose old edges during reduction. PortReduction uses strict matching in the deletion at r to show that all edges survive when its potential is high. The armed copies of F and Q still require exclusion. The hinge expansion alone does not discharge Joint.
+
 The essential cubic deletion theorem without a low neighbour requires the absence of a three-block boundary in the deletion. The deletion may still contain the inserted edge, so an exclusion on subsystems of the original first failure alone does not discharge this premise. The six- and three-hit exclusions in LowCircuit concern the circuit-only case. Deleting the hub of F leaves disjoint rows, handled separately in TerminalHub and TerminalFBlock.
 
 The unscored value-three branch is closed via Merge.no_three. The surviving cases are PositiveCase and TerminalCase in Frontier.lean.
