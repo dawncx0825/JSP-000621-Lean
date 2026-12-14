@@ -57,3 +57,5 @@ The default build also covers the reserved triple estimate, marked component bou
 The essential five-edge case now has six single arms by [FiveSeparate](JSP621/FiveSeparate.lean). [RimClean](JSP621/RimClean.lean) supplies a conditional column selection lemma.
 
 [DegreeFour](JSP621/DegreeFour.lean) now derives the clean-column conclusion for the fully essential case from the first failure data. The remaining global proof still needs elimination of this case and the overlapping obstructions.
+
+The default development excludes the fully essential five-edge case. [SharedOnly](JSP621/SharedOnly.lean) proves the remaining common-row obstruction is necessary for any counterexample.

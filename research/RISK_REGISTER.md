@@ -23,3 +23,5 @@ The marked-triple estimate alone does not justify padding a binary edge. The new
 Six.clean_rotation is conditional on the six meetings. A grid of four exterior pairs is a separate outcome in FiveFrame.failure. No arbitrary triple prescription is available.
 
 Grid separation uses two specific assignments of the five letters. Their use is justified by a separate finite cover test and a proved exterior degree bound. The subsequent replacement still requires a separate analysis of equality in the component estimates.
+
+The shared row permits deletion at three points. The six-point deletion hypothesis of FiveFrame cannot be used here. The special component after deleting a high point can still contain the inserted triple.

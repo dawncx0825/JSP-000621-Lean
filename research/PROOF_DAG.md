@@ -59,3 +59,7 @@ FiveHost.separate reduces the essential case to six single arms. FiveFrame.failu
 ## Two-column tests and degree five
 
 RimLow and RimHigh use the four-arm lower bound and witness generation to force a second grid whenever a first grid exists. The two replacements in GridBuild use different binary constraints, each opposite a triple with a reserved pair. GridSeparate combines the forced component separations to contradict criticality. DegreeCut and DegreeChoice handle the five-link saturation at potential two. DegreeFour concludes FiveHost.has_column. The clean-column elimination and the shared-row case remain open.
+
+## Eliminating the essential case
+
+ColumnEdit compares three reductions with a single rim deletion. ColumnForm and ColumnSide separate components which meet the replacement from those which admit strict matching. ColumnSum keeps the integral saving for a shortened edge. ColumnFinish eliminates the clean column using the witness connections and the intact block obstruction. SharedOnly now forces a row shared with a second obstruction from any failure of the target. The degree analysis and opposition tests for this remaining row are separate obligations.
