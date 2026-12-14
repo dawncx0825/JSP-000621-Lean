@@ -1,5 +1,9 @@
-import Formal757
-import JSP621.Definitions
+module
+
+public import Formal757
+public import JSP621.Definitions
+
+@[expose] public section
 
 open E757 PA757 Erdos757EightFifteenths
 namespace JSP621

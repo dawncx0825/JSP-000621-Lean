@@ -1,0 +1,5 @@
+import Solution
+#check Erdos757Palomar.seventeen_thirtyseconds_le_sSup
+#check Erdos757Palomar.sSup_le_five_ninths
+#print axioms Erdos757Palomar.seventeen_thirtyseconds_le_sSup
+#print axioms Erdos757Palomar.sSup_le_five_ninths

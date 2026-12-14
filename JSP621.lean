@@ -1,1 +1,6 @@
-import JSP621.Main
+module
+public import JSP621.Local
+public import JSP621.BlockDrop
+public import JSP621.RimSavings
+public import JSP621.Columns
+public import JSP621.CubicExceptions

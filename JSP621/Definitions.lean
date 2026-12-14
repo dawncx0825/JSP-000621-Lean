@@ -1,4 +1,8 @@
-import OPL.Erdos757.Statement
+module
+
+public import OPL.Erdos757.Statement
+
+@[expose] public section
 
 namespace Erdos757
 
