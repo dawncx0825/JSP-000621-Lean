@@ -14,7 +14,7 @@ variable {α : Type*} [DecidableEq α] {H N K B C : System α} {W f l : Finset �
 def outerPositions (N K : System α) (W : Finset α) (C : System α) :=
   positions (N \ K) (verts C ∩ W)
 
-private theorem ext_total (lin : IsL3 N) (s : insert f (insert l B) ⊆ N)
+theorem ext_total (lin : IsL3 N) (s : insert f (insert l B) ⊆ N)
     (pos : (positions (N \ insert f (insert l B)) W).card ≤ 2)
     (fk : f ∈ K) (lk : l ∈ K) :
     ∑ C ∈ comps K, (outerPositions N K W C).card ≤ 2 + 3 * (B \ K).card := by
