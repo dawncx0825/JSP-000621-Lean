@@ -21,3 +21,5 @@ The unscored value-three branch is closed via Merge.no_three. FirstQ.no_positive
 The marked-triple estimate alone does not justify padding a binary edge. The new leaf can be an end of a scored block. MarkLeaf excludes this loss at nonnegative gap. MarkKeep pays for it at negative gap.
 
 Six.clean_rotation is conditional on the six meetings. A grid of four exterior pairs is a separate outcome in FiveFrame.failure. No arbitrary triple prescription is available.
+
+Grid separation uses two specific assignments of the five letters. Their use is justified by a separate finite cover test and a proved exterior degree bound. The subsequent replacement still requires a separate analysis of equality in the component estimates.

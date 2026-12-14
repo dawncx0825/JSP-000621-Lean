@@ -17,3 +17,5 @@ The two modules JSP621/P3.lean and JSP621/P3Geometry.lean are from the project o
 The reserved-triple and obstruction analyses follow the corresponding arguments of Liu. The Lean modules use local formulations of the expansion, fresh-point and score-transfer conditions.
 
 The three-block prescription and Q exclusion formalize arguments from Liu, sections 3 and 10. The binary estimate uses a simultaneous packing restriction after padding and a leaf exclusion derived from the deletion budget. The parity-fold proof explicitly transports isolated components to the original exterior.
+
+The degree-five analysis and the exterior-pair argument follow Liu §§6 and 13. The two alternative pair and triple assignments in GridBuild use a separate finite covering argument. The formalization uses a finite rank function throughout.

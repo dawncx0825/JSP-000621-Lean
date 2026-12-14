@@ -55,3 +55,7 @@ MarkExpand proves FirstQ.marked by reserved-pair expansion. QCharge uses it for 
 ## Essential five-edge copy
 
 FiveHost.separate reduces the essential case to six single arms. FiveFrame.failure lists the possible witnesses to failure of each identification. Realized.generate and contracted_witness_rank supply the rank consequences directly from finite submodularity. Six.clean_rotation needs a meeting at every adjacency. The missing link is the elimination of low ranks and simultaneous transversal partitions, followed by the clean-column contradiction and the case of intersecting obstructions.
+
+## Two-column tests and degree five
+
+RimLow and RimHigh use the four-arm lower bound and witness generation to force a second grid whenever a first grid exists. The two replacements in GridBuild use different binary constraints, each opposite a triple with a reserved pair. GridSeparate combines the forced component separations to contradict criticality. DegreeCut and DegreeChoice handle the five-link saturation at potential two. DegreeFour concludes FiveHost.has_column. The clean-column elimination and the shared-row case remain open.

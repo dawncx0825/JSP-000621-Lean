@@ -281,3 +281,8 @@ public import JSP621.RimBoard
 public import JSP621.RimLow
 public import JSP621.RimHigh
 public import JSP621.RimMeet
+public import JSP621.DegreeCut
+public import JSP621.DegreeReserve
+public import JSP621.DegreeChoice
+public import JSP621.DegreeFour
+public import JSP621.ColumnClass

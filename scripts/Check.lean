@@ -393,3 +393,11 @@ import JSP621
 #print axioms JSP621.Score.FiveHost.column
 #print axioms JSP621.Score.CleanColumn.tau_hit
 #print axioms JSP621.Score.CleanColumn.value_core
+#print axioms JSP621.Score.FirstQ.five_cut
+#print axioms JSP621.Score.DegreeCut.reserve
+#print axioms JSP621.Score.DegreeCut.double
+#print axioms JSP621.Score.DegreeCut.single
+#print axioms JSP621.Score.FirstQ.degree_four
+#print axioms JSP621.Score.Terminal.outside_four
+#print axioms JSP621.Score.FiveHost.has_column
+#print axioms JSP621.Score.CleanColumn.ordinary

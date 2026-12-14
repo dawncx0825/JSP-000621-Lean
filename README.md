@@ -55,3 +55,5 @@ Set PYTHON to another suitable interpreter if needed. The last two checks are in
 The default build also covers the reserved triple estimate, marked component bounds for rim folds, and both five-edge replacement costs. These are intermediate statements.
 
 The essential five-edge case now has six single arms by [FiveSeparate](JSP621/FiveSeparate.lean). [RimClean](JSP621/RimClean.lean) supplies a conditional column selection lemma.
+
+[DegreeFour](JSP621/DegreeFour.lean) now derives the clean-column conclusion for the fully essential case from the first failure data. The remaining global proof still needs elimination of this case and the overlapping obstructions.
