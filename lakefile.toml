@@ -1,0 +1,15 @@
+name = "jsp621"
+version = "0.1.0"
+defaultTargets = ["JSP621"]
+
+[[require]]
+name = "pan_arabica_757"
+git = "https://github.com/PanoramicaSystems/erdos757-six-elevenths"
+rev = "8f4f3ed635f7b1f996ab4d9cc7864fc12bce25f1"
+
+[[lean_lib]]
+name = "OPL"
+globs = ["OPL.+"]
+
+[[lean_lib]]
+name = "JSP621"

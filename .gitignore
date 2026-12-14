@@ -1,0 +1,9 @@
+.lake/
+.venv/
+dependencies/
+*.olean*
+*.ilean
+*.ir
+.DS_Store
+__pycache__/
+verification/pr5819.json
