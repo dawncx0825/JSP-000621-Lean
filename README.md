@@ -8,6 +8,8 @@ The target is defined in [Definitions](JSP621/Definitions.lean). The [statement 
 
 ## Results and limits
 
+[ExpandFinish](JSP621/ExpandFinish.lean) proves that every block after terminal insertion has at least three exterior incidences. [LowCircuit](JSP621/LowCircuit.lean) and [CircuitShape](JSP621/CircuitShape.lean) treat degree propagation when only a circuit obstructs the insertion. [HardTriple](JSP621/HardTriple.lean) isolates a joint prescription problem on three charged blocks. The exterior analysis and the general three-block exclusion remain open.
+
 [RawPairs](JSP621/RawPairs.lean) discharges the two-defect prescription. [TerminalInsert](JSP621/TerminalInsert.lean) excludes admissible terminal triples. [MergeFinish](JSP621/MergeFinish.lean) proves a contradiction conditional on the full crossing law. [DuoFinish](JSP621/DuoFinish.lean) proves that law. This closes the value-three branch. [TwoCases](JSP621/TwoCases.lean) reduces the original problem to two explicit exclusions.
 
 |Checked result|Location|
