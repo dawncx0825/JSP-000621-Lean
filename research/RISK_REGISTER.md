@@ -1,0 +1,13 @@
+# Open risks in priority order
+
+|Risk|Consequence and current control|
+|---|---|
+|Missing lower bound|The only full-range lower ratio certified here remains 6/11. The equality and five_ninths_admissible are missing. Do not submit.|
+|Marks and simultaneous minima|The linked prescriptions in §§3–4 are needed to realize capacities in §5. A separate witness for each point does not suffice. Preserve labels and ambient isolated vertices across replacements.|
+|Two-contact obstruction|The sparse insertion theorem needs an unavailable pool containing the boundary. Even a sparse, linear extension can create F. See BARRIER.md. The 14-point example is exploratory.|
+|Degree saturation and terminal cases|The finite labels, rank and column lemmas have hypotheses. General relabeling and the structural dichotomies producing those hypotheses remain open, including §§6–15.|
+|Scope of finite checks|No conclusion outside an explicit cardinality range follows from checking the finite input sizes. Neither 56 nor 65 has been resolved here. The author's Python run verifies its own tables only.|
+|Realizability and minimality|Deleting selected AP edges need not leave an induced AP family. Use hereditary Q conditions on subfamilies. Replacements require minimization over all Q, or an independent realization argument.|
+|Third-party provenance|Keep the dependency revisions, Apache texts, notices and authorship record. The upstream challenge files have placeholders and must stay outside the proof. Optional builds have overlapping module names, so use separate environments.|
+|Trust and reproducibility|The import scan stops at library boundaries. Relative leanchecker replay reuses imported environments. An all-library fresh replay, independent comparator and independent source review remain outstanding. The source zip requires network access or equivalent pinned caches.|
+|Priority and eligibility|No publicly verifiable complete commit exists for this work. Searches may miss private or new work. Recheck the catalog, pilot status, evidence, public history and permissions before any future submission.|

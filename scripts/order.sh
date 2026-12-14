@@ -18,3 +18,4 @@ done
 lake build JSP621.Arithmetic
 # The shared modules are byte-identical. Use only the order67 build of them.
 bash scripts/optional.sh Order
+bash scripts/optional.sh Shape

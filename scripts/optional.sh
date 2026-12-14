@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 case "$1" in
   Order) d=dependencies/order67/lean; log=extension ;;
+  Shape) d=dependencies/order67/lean; log=shape ;;
   AllTight) d=dependencies/order78; log=tight ;;
   *) exit 2 ;;
 esac

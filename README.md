@@ -1,0 +1,46 @@
+# Erdős 757 · JSP-000621
+
+**Partial Lean 4 development. The equality is open in this project. No award or priority claim.**
+
+For every finite set of real numbers in which every four distinct elements determine at least five positive distances, consider the largest Sidon subset. Equal summands are allowed. The goal is to prove that the supremum of the universally admissible proportions is exactly 5/9.
+
+The target is defined in [Definitions](JSP621/Definitions.lean). The [statement audit](scripts/Statement.lean) expands the definitions independently. [Main](JSP621/Main.lean) proves that the supremum is attained and gives an equivalence with the missing all-order inequality on the minimum transversal number. There is no declaration proving the final answer.
+
+## Results and limits
+
+|Checked result|Location|
+|---|---|
+|Existing 6/11 lower and 5/9 upper bounds on identical definitions|JSP621.bounds|
+|Empty and arbitrary inputs, complement equivalence, connected minimal failures, midpoint saturation|Arithmetic, Reduction, Midpoints|
+|Forbidden configurations, strict matching, critical systems, block tables, finite link and overlap arguments, rank and column lemmas|[Inventory](research/LEMMA_INVENTORY.md) and [finite coverage](research/FINITE.md)|
+|Necessary local obstruction and a sparse extension for each specified pair under explicit boundary hypotheses|Local, TwoContacts, Insertion, Splice|
+|An actual counterexample to a tempting local insertion lemma|[Barrier](research/BARRIER.md)|
+|All N≤68 except 56 and 65 satisfy the proportional bound. Necessary structure at the two remaining orders|Optional Order and Shape|
+|For every N≥26 there is a Sidon subset with 11 times its size at least 6N+5. Zero I11 slack implies the 5/9 bound at every order|Optional AllTight|
+
+The pre-existing bounds and the Pan Arabica classifications are attributed in [ATTRIBUTION.md](ATTRIBUTION.md). The additive improvement does not imply the requested proportion at all orders. The structural estimates required for Liu's simultaneous induction are missing. See the [audit](research/PAPER_AUDIT.md), [proof graph](research/PROOF_DAG.md), [risks](research/RISK_REGISTER.md), [prior art](PRIOR_ART.md) and [verification report](verification/REPORT.md).
+
+## Reproduction
+
+Use Bash, Git, Python 3.10 or later, and elan with Lean 4.37.0-rc2. The manifest fixes Mathlib and all Lake dependencies. Network access to the pinned sources and toolchains, or equivalent local caches, is necessary. The source archive excludes external checkouts, toolchains, compiled files and the manuscript. From this directory on a clean machine run
+
+```bash
+export LEAN_NUM_THREADS=3
+lake exe cache get
+bash scripts/test.sh
+bash scripts/replay.sh
+bash scripts/barrier.sh
+```
+
+The default build uses B as a fixed git dependency plus two source files from A. The test script prints the definitions and axioms, checks source imports down to the library boundary, and verifies the separately expanded statement. The replay is relative to the imported environment. For a clean rerun in an existing Git checkout with populated packages, scripts/clean-local.sh creates a new directory keyed by HEAD and shares the cached library dependencies only. Use it once per revision.
+
+The following optional checks download larger separate projects. Each external build must use its own environment because the two versions of the subcubic induction share module names. The scripts check the common source files and build their own copies of Final67. Output logs for each optional Lean file include its axiom queries and a relative replay.
+
+```bash
+bash scripts/order.sh
+bash scripts/tight.sh
+PYTHON=python3.12 bash scripts/paper.sh
+python3 scripts/barrier14.py
+```
+
+Set PYTHON to another suitable interpreter if needed. The last two checks are independent exploratory runs. No Lean result trusts their output. Verification logs for this snapshot are under verification/. Additional materials are indexed in [PROGRESS.md](PROGRESS.md). No submission is authorized.
