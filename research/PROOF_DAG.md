@@ -1,5 +1,7 @@
 # Dependency map and exact open statements
 
+P3Trace → P3Arm → P3Charge → P3Finish rules out a connected remainder. P3Private excludes one crossing. Duo through DuoFinish exclude a two-position side by the smaller-system induction, forcing three crossings. Merge.no_three now discharges the entire unscored value-three case. The remaining propositions in target_of_two_cases are explicit hypotheses.
+
 ## Current proof boundary
 
 FirstQ reduces failure to a connected critical ordinary ClassQ system. RawPairs proves simultaneous prescriptions for two defective blocks with nonnegative excess. NoDouble and RawPairs imply three exterior positions on every block of an unscored first failure. ThreeCharges and MixedCut restrict the scored branch to three simultaneous needs or a mixed configuration with a defective removed block. The unscored branch has two cases. TerminalCore and TerminalInsert force a value −4 exterior admitting no legal triple of terminals at value two. P3Saturated, P3Pieces and MergeFinish force a noncrossing cubic deletion next to a low vertex at value three. Each is a necessary condition. No general lower bound follows until all remaining branches are excluded.

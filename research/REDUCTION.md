@@ -1,5 +1,7 @@
 # What is now sufficient for the exact answer
 
+Update after the crossing argument. Merge.all_cross and Merge.no_cross give Merge.no_three. The only two remaining inputs to target_of_two_cases concern positive packings and the terminal leaf configuration at value two.
+
 ## Updated status
 
 The conditional use of PriorPairs in the historical account below has been discharged by Step.raw_pairs. Retain the actual two contact triples after both bases are removed. The retained points are leaves in the residual system, so they cannot be interior points. The capacity argument uses the inability to meet both demands and accounts for every component. This proves FirstQ.three_contacts, including value two. The opposed fourteen-point placement cannot cause an incompatible two-contact obstruction in this setting. This does not forbid arbitrary copies of those edges. See [the dependency map](PROOF_DAG.md) for the newer cases.

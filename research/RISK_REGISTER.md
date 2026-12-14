@@ -1,5 +1,7 @@
 # Open risks in priority order
 
+The unscored value-three branch is closed via Merge.no_three. The surviving cases are PositiveCase and TerminalCase in Frontier.lean.
+
 |Risk|Consequence and current control|
 |---|---|
 |Missing lower bound|The only full-range lower ratio certified here remains 6/11. The equality and five_ninths_admissible are missing. Do not submit.|

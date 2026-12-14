@@ -8,7 +8,7 @@ The target is defined in [Definitions](JSP621/Definitions.lean). The [statement 
 
 ## Results and limits
 
-[RawPairs](JSP621/RawPairs.lean) discharges the two-defect prescription. [TerminalInsert](JSP621/TerminalInsert.lean) excludes admissible terminal triples. [MergeFinish](JSP621/MergeFinish.lean) proves a contradiction conditional on the full crossing law. The latter law still needs a proof.
+[RawPairs](JSP621/RawPairs.lean) discharges the two-defect prescription. [TerminalInsert](JSP621/TerminalInsert.lean) excludes admissible terminal triples. [MergeFinish](JSP621/MergeFinish.lean) proves a contradiction conditional on the full crossing law. [DuoFinish](JSP621/DuoFinish.lean) proves that law. This closes the value-three branch. [TwoCases](JSP621/TwoCases.lean) reduces the original problem to two explicit exclusions.
 
 |Checked result|Location|
 |---|---|
