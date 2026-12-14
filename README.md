@@ -17,6 +17,10 @@ The [original question](https://www.erdosproblems.com/757) and the [Formal Conje
 | [JSP621.erdos_757](JSP621/Solution.lean) | The exact supremum, with no parameters or hypotheses |
 | [JSP621.solved](JSP621/Solution.lean) | The same result stated as [Erdos757.Target](JSP621/Definitions.lean) |
 
+## Verification
+
+The [verification report](verification/VERIFIED.md) covers the exact proof commit, all six target checks, the full project replay, and the [independent comparison](verification/COMPARISON.md) with Lean and Nanoda. The [raw result](verification/comparator.json) records the checker judgments.
+
 ## Proof outline
 
 A non-Sidon set has a nontrivial equality of two sums. Four distinct entries would violate the difference condition, so the relevant obstruction is a three-term arithmetic progression. Removing a minimum transversal of the progression triples gives the required subset. The formalization follows Peilin Liu's induction on sparse linear triple systems, strengthening the bound to account for small blocks that can interact with several deleted edges. The proof tracks which points can be required in a minimum transversal.
