@@ -270,3 +270,7 @@ import JSP621
 #print axioms JSP621.Triangle.bound
 #print axioms JSP621.Score.MixedEnds.impossible
 #print axioms JSP621.Score.FirstQ.positive_triple
+#print axioms JSP621.Score.Terminal.through
+#print axioms JSP621.Score.Terminal.blank
+#print axioms JSP621.Score.local_robust
+#print axioms JSP621.Score.Terminal.contacts

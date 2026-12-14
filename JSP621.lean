@@ -102,3 +102,6 @@ public import JSP621.MixDense
 public import JSP621.MixSpecial
 public import JSP621.MixFinish
 public import JSP621.EssentialCut
+public import JSP621.LocalLeaf
+public import JSP621.TerminalDrop
+public import JSP621.LocalRobust
