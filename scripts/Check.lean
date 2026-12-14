@@ -425,3 +425,7 @@ import JSP621
 #print axioms JSP621.Crown.shared
 #print axioms JSP621.Score.FirstQ.shared_special
 #print axioms JSP621.Score.SharedRow.induction
+#print axioms JSP621.Score.SharedRow.reduce
+#print axioms JSP621.Score.shared_protect
+#print axioms JSP621.Score.SharedRow.shield
+#print axioms JSP621.Score.SharedRow.p_cubic

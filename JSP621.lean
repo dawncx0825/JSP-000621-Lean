@@ -317,3 +317,4 @@ public import JSP621.SharedRow
 public import JSP621.WitnessBridges
 public import JSP621.SharedOnly
 public import JSP621.SharedSpecial
+public import JSP621.SharedCubic
