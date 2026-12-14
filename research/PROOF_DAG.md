@@ -1,5 +1,9 @@
 # Dependency map and exact open statements
 
+## Current proof boundary
+
+FirstQ reduces failure to a connected critical ordinary ClassQ system. RawPairs proves simultaneous prescriptions for two defective blocks with nonnegative excess. NoDouble and RawPairs imply three exterior positions on every block of an unscored first failure. ThreeCharges and MixedCut restrict the scored branch to three simultaneous needs or a mixed configuration with a defective removed block. The unscored branch has two cases. TerminalCore and TerminalInsert force a value −4 exterior admitting no legal triple of terminals at value two. P3Saturated, P3Pieces and MergeFinish force a noncrossing cubic deletion next to a low vertex at value three. Each is a necessary condition. No general lower bound follows until all remaining branches are excluded.
+
 The question is [Formal Conjectures 757](https://github.com/google-deepmind/formal-conjectures/blob/6a74b2ec93ffb200a8b7d6182b88064d1170dcd3/FormalConjectures/ErdosProblems/757.lean). In Lean, equality has the numerical answer on the left.
 
 ## Closed reductions

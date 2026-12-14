@@ -1,5 +1,9 @@
 # What is now sufficient for the exact answer
 
+## Updated status
+
+The conditional use of PriorPairs in the historical account below has been discharged by Step.raw_pairs. Retain the actual two contact triples after both bases are removed. The retained points are leaves in the residual system, so they cannot be interior points. The capacity argument uses the inability to meet both demands and accounts for every component. This proves FirstQ.three_contacts, including value two. The opposed fourteen-point placement cannot cause an incompatible two-contact obstruction in this setting. This does not forbid arbitrary copies of those edges. See [the dependency map](PROOF_DAG.md) for the newer cases.
+
 This development follows Peilin Liu, version 1, especially §§2–6. The numerical reduction, the reserve for a low neighbor, and the rearranged final placement below are local variations. The AP reduction, sparsity and critical-system foundations reuse the libraries in [ATTRIBUTION](../ATTRIBUTION.md). All estimates use the actual support of the edge family.
 
 ## Two distinct minimality arguments

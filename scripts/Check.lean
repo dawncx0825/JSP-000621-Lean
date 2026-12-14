@@ -244,3 +244,4 @@ import JSP621
 #print axioms JSP621.Merge.Three.impossible
 #print axioms JSP621.Merge.side_impossible
 #print axioms JSP621.Merge.no_cross
+#print axioms JSP621.Score.frontier_of_failure

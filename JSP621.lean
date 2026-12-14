@@ -48,3 +48,4 @@ public import JSP621.MergeApart
 public import JSP621.MergeCross
 public import JSP621.MergeMinimal
 public import JSP621.MergeFinish
+public import JSP621.Frontier

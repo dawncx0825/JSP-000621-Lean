@@ -8,6 +8,8 @@ The target is defined in [Definitions](JSP621/Definitions.lean). The [statement 
 
 ## Results and limits
 
+[RawPairs](JSP621/RawPairs.lean) discharges the two-defect prescription. [TerminalInsert](JSP621/TerminalInsert.lean) excludes admissible terminal triples. [MergeFinish](JSP621/MergeFinish.lean) proves a contradiction conditional on the full crossing law. The latter law still needs a proof.
+
 |Checked result|Location|
 |---|---|
 |Existing 6/11 lower and 5/9 upper bounds on identical definitions|JSP621.bounds|
@@ -21,7 +23,7 @@ The target is defined in [Definitions](JSP621/Definitions.lean). The [statement 
 |All N≤68 except 56 and 65 satisfy the proportional bound. Necessary structure at the two remaining orders|Optional Order and Shape|
 |For every N≥26 there is a Sidon subset with 11 times its size at least 6N+5. Zero I11 slack implies the 5/9 bound at every order|Optional AllTight|
 
-The pre-existing bounds and the Pan Arabica classifications are attributed in [ATTRIBUTION.md](ATTRIBUTION.md). The additive improvement does not imply the requested proportion at all orders. The structural estimates required for Liu's simultaneous induction are missing. See the [audit](research/PAPER_AUDIT.md), [proof graph](research/PROOF_DAG.md), [risks](research/RISK_REGISTER.md), [prior art](PRIOR_ART.md) and [verification report](verification/REPORT.md).
+The pre-existing bounds and the Pan Arabica classifications are attributed in [ATTRIBUTION.md](ATTRIBUTION.md). The additive improvement does not imply the requested proportion at all orders. The structural estimates required for Liu's simultaneous induction are missing. See the [audit](research/PAPER_AUDIT.md), [proof graph](research/PROOF_DAG.md), [risks](research/RISK_REGISTER.md) and [reductions](research/REDUCTION.md).
 
 ## Reproduction
 
