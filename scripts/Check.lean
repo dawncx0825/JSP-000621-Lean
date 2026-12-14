@@ -315,3 +315,16 @@ import JSP621
 #print axioms JSP621.Hinge.counts
 #print axioms JSP621.Hinge.closed
 #print axioms JSP621.Hinge.touched_at
+#print axioms JSP621.Crown.move
+#print axioms JSP621.Hinge.move
+#print axioms JSP621.Score.FirstQ.marked
+#print axioms JSP621.Score.FiveFrame.three_links
+#print axioms JSP621.Score.Five.pair_class
+#print axioms JSP621.Score.Five.pair_drop
+#print axioms JSP621.Score.Five.budget
+#print axioms JSP621.Score.Five.pair_budget
+#print axioms JSP621.Score.SingleArms.two_links
+#print axioms JSP621.Score.QFold.ext_value
+#print axioms JSP621.Score.QFold.marked_charge
+#print axioms JSP621.Score.QFold.ordinary_total
+#print axioms JSP621.Score.SingleArms.finish
