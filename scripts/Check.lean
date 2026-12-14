@@ -102,3 +102,11 @@ import JSP621
 #print axioms JSP621.Score.exists_maximizing
 #print axioms JSP621.Score.nonnegative_iff
 #print axioms JSP621.Score.intact_clause
+#print axioms JSP621.select_low_contact
+#print axioms JSP621.low_contact_or_slack
+#print axioms JSP621.Score.weak_piece
+#print axioms JSP621.Score.weak_intact
+#print axioms JSP621.Score.deletion_tie
+#print axioms JSP621.Score.unpaid_piece
+#print axioms JSP621.Score.first_of_failure
+#print axioms JSP621.Score.target_of_numeric_step

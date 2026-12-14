@@ -12,3 +12,4 @@ public import JSP621.Boundary
 public import JSP621.ArmsInsert
 public import JSP621.ExampleResult
 public import JSP621.ScoreTransfer
+public import JSP621.WeakReduction
