@@ -257,3 +257,14 @@ import JSP621
 #print axioms JSP621.Score.Terminal.insertion
 #print axioms JSP621.Score.Terminal.triple
 #print axioms JSP621.Score.forced_triples
+#print axioms JSP621.Score.TerminalTriple.only_circuit
+#print axioms JSP621.Score.TerminalTriple.after_essential
+#print axioms JSP621.Score.Valid.intact_overlap
+#print axioms JSP621.Score.Shield.close
+#print axioms JSP621.Gadget.exact_cost
+#print axioms JSP621.Triangle.critical
+#print axioms JSP621.Triangle.closed
+#print axioms JSP621.Triangle.no_touch
+#print axioms JSP621.Triangle.connected
+#print axioms JSP621.Triangle.same_score
+#print axioms JSP621.Triangle.bound
