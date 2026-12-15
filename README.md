@@ -6,6 +6,8 @@ Let A be a finite subset of the real line. Assume that each four-element subset 
 
 The [original question](https://www.erdosproblems.com/757) and the [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/6a74b2ec93ffb200a8b7d6182b88064d1170dcd3/FormalConjectures/ErdosProblems/757.lean) use the same quantifiers. The statement audit expands both the input condition and the Sidon property in [scripts/Statement.lean](scripts/Statement.lean). It checks the universal lower bound and the exact equality directly against these expanded definitions.
 
+[Read the companion paper](paper/Erdos-757.pdf) by Xiru An (15 December 2026). Sections 2–5 give the marked-edge counterexample, the terminal expansion, the four-vertex estimate and the proof of the sharp constant with the Lean certificate. The [reproduction notes](paper/README.md) include the proof dependencies and dated evidence.
+
 ## Main declarations
 
 | Declaration | Meaning |
@@ -50,4 +52,4 @@ The proof source first appeared in this repository at [055473060a851ca4e2678ac83
 
 ## Sources and scope of the contribution
 
-The mathematical solution is [Peilin Liu, *Five ninths for Sidon subsets of (4,5)-sets*, version 1, Theorem 1](https://github.com/peilinliu66-dev/number-theory-notes/blob/db012ce289bc6803402d1827601ba7cb976285fb/JSP-000621.pdf). See [the mathematical submission](https://github.com/TheJustinSunPrize/awards/pull/5819). This repository contributes a Lean formalization of the sharp lower bound and the exact optimum. The work was directed by the repository owner and developed with extensive OpenAI Codex assistance, including proof search, code generation and testing. The upper bound reuses the Open Problems Lab proof. The development builds on Pan Arabica Systems, Ouahchi, Gilson and other prior work listed in [ATTRIBUTION.md](ATTRIBUTION.md). See [licensing and third-party notices](LICENSE.md). No priority, award or external review decision is asserted.
+The mathematical starting point is [Peilin Liu, *Five ninths for Sidon subsets of (4,5)-sets*, version 1, Theorem 1](https://github.com/peilinliu66-dev/number-theory-notes/blob/db012ce289bc6803402d1827601ba7cb976285fb/JSP-000621.pdf). See [the mathematical submission](https://github.com/TheJustinSunPrize/awards/pull/5819). This repository contributes a Lean formalization of the sharp lower bound and the exact optimum. The work was directed by the repository owner and developed with extensive OpenAI Codex assistance, including proof search, code generation and testing. The upper bound reuses the Open Problems Lab proof. The development builds on Pan Arabica Systems, Ouahchi, Gilson and other prior work listed in [ATTRIBUTION.md](ATTRIBUTION.md). See [licensing and third-party notices](LICENSE.md). No priority, award or external review decision is asserted.

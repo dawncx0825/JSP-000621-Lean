@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{18354B}
+\definecolor{teal}{HTML}{126961}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The sharp Sidon proportion in Erdos problem 757},pdfauthor={Xiru An}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}XIRU AN \quad / \quad ADDITIVE COMBINATORICS}
+\fancyhead[R]{\small\sffamily\color{ink}ERD\H OS 757}
+\fancyfoot[L]{\small\sffamily\color{ink}15 DECEMBER 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\secx}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\src}[3]{\href{https://github.com/dawncx0825/JSP-000621-Lean/blob/055473060a851ca4e2678ac83b52ac126492bbfb/JSP621/#1.lean\#L#2}{#3}}
+\newcommand{\pr}[1]{\href{https://github.com/TheJustinSunPrize/awards/pull/#1}{\##1}}
+\newcommand{\one}{\href{https://github.com/peilinliu66-dev/number-theory-notes/blob/db012ce289bc6803402d1827601ba7cb976285fb/JSP-000621.tex}{Liu v1}}
+\newcommand{\three}{\href{https://github.com/peilinliu66-dev/number-theory-notes/blob/408ba48498f5bb07c29dd7352c6378887fac37f5/JSP-000621.tex}{Liu v3}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\seg}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\quad}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\repo}{\href{https://github.com/dawncx0825/JSP-000621-Lean/tree/055473060a851ca4e2678ac83b52ac126492bbfb}{\code{05547306}}}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}The sharp Sidon proportion in Erd\H{o}s problem 757\par}
+\vspace{6pt}
+{\large The centre of a five-edge obstruction and a proof in Lean\par}
+\vspace{11pt}
+{\large Xiru An}\quad\href{https://github.com/dawncx0825}{\code{@dawncx0825}}
+\end{center}
+\begin{abstract}
+Let $A$ be a finite set of real numbers in which any four points determine
+at least five distances. We prove that $A$ contains a Sidon subset of
+size at least $5|A|/9$ and that the constant is sharp.
+We present a proof with a Lean certificate, building on Peilin Liu's first
+manuscript. Our contribution is a repair of the lower-bound argument.
+Deleting the centre of a five-edge obstruction separates its two rows.
+This gives a counterexample to the marked-edge test in Lemma~10 of
+that manuscript. We separate the two-component case, prove a
+terminal expansion lemma and replace the contested step in the column
+argument by a degree estimate. An intact block would force four degrees
+to sum to at most nine, where the construction requires at least twelve.
+We identify the precise dependencies of the formal proof and distinguish
+our argument from the rank argument in Liu's subsequent revision.
+\end{abstract}
+
+\secx{The sharp constant}
+Let $A\subset\mathbb R$ be finite. Call it a $(4,5)$-set if every four-element
+subset has at least five distinct positive distances. A set is Sidon if its
+unordered pair sums, allowing equal summands, are distinct. Write $h(A)$
+for the maximum cardinality of a Sidon subset.
+\begin{thm}\label{main}
+For every $(4,5)$-set $A$, $9h(A)\ge 5|A|$. Moreover
+\[
+  \inf_{A\ne\varnothing}\frac{h(A)}{|A|}=\frac59,
+\]
+where the infimum is over finite real $(4,5)$-sets.
+\end{thm}
+Write $J(A)$ for the family of nonconstant three-term progressions in $A$,
+regarded as unordered triples. Write $\tau$ for minimum transversal size.
+For $a<b<c<d$, equality of two sums using all four points forces
+$a+d=b+c$. Both $b-a=d-c$ and $c-a=d-b$ follow, leaving at most four
+distinct distances. With three distinct points a collision is exactly
+a progression. Thus $h(A)=|A|-\tau(J(A))$. It suffices to prove
+\begin{equation}\label{cover}
+                    9\tau(J(A))\le 4|A|.
+\end{equation}
+
+\seg{Proof format.} Sections 2--4 prove the local claims behind the
+correction. Section 5 assembles the theorem using named, machine-checked
+lemmas from \repo. The long induction is supplied as Lean source.
+For sharpness we use the upper bound formalized by Open Problems Lab.
+Section 6 records versions and attribution.
+
+\newpage
+\secx{A counterexample to the marked-edge test}
+Use juxtaposition for an unordered edge. A triple system is linear if two
+different edges meet in at most one vertex. The class $\cQ$ consists of
+linear systems in which every nonempty subfamily $D$ satisfies
+$|V(D)|-|D|\ge2$, with neither of the following configurations:
+\[
+ F=\{h01,h23,h45,024,135\},\qquad Q=\{601,712,623,734,645,750\}.
+\]
+A marked triple counts for covers but is omitted from the ordinary
+system tested for membership in $\cQ$. A piece is connected and critical:
+deleting any edge lowers $\tau$. In a system of triples with $b$ marks,
+Liu's potential is $P=9\tau-2n-2m-b$, with $n$ vertices and $m$ edges
+including the marks. The block score $L$ in Section 3 is zero whenever
+there are fewer than six ordinary edges.
+
+\begin{center}
+\includegraphics[width=.88\linewidth]{centre.pdf}\\[-2pt]
+{\small\itshape Figure 1. Each orange line through $h$ represents one triple.
+Deleting $h$ removes all three.}
+\end{center}
+
+\begin{prop}\label{counter}
+Mark $T=h01$ in $F$. This admissible piece has $P=2$ and $L=0$.
+Unmarking $T$ preserves linearity. Its point $h$ is cubic and lies
+in an edge whose other two vertices have degree two.
+\end{prop}
+\begin{proof}
+Any two rim vertices miss a spoke. The centre and one rim vertex miss
+a row. The set $\{h,0,1\}$ meets every edge, so $\tau=3$.
+Omitting $h01$ permits the cover $\{2,5\}$, and omitting $024$ permits
+$\{h,1\}$. Permuting the spokes and exchanging rows proves criticality.
+The ordinary four edges are linear. Subfamilies with one, two, three
+or four edges use at least three, five, six or seven vertices, respectively.
+Neither forbidden system fits. Hence $P=27-14-10-1=2$.
+All six rim degrees are two, and $d(h)=3$.
+\end{proof}
+
+\seg{Where the inference fails.} This is a local counterexample to the
+impossibility asserted in \one, Section 8, Lemma 10, in the smaller-piece setting
+(order $n+m=12$, so the comparison order must exceed 12).
+The preceding \href{https://github.com/peilinliu66-dev/number-theory-notes/blob/db012ce289bc6803402d1827601ba7cb976285fb/JSP-000621.tex\#L1491-L1519}{connectivity assertion} fails already for $F-h$.
+In v1 the test is invoked in the accounting and final insertion in
+Section 14 (source lines 2484 and 2685). The counterexample invalidates
+that inference as stated. It leaves open what additional structure
+in those applications can prove. \three\ also gives this witness and
+retains a centred copy as an alternative.
+
+\newpage
+\secx{Keeping the two rows separate}
+Deleting a point removes its incident edges. Components below use only
+vertices of surviving edges. The following elementary form of the split
+distinguishes connectivity of a copy from connectivity in its host.
+
+\begin{lem}\label{rows}
+Suppose a connected triple system $N$ contains $F$ and $d_N(h)=3$.
+Then $N-h$ is connected or has exactly two components, one containing
+each row. In the second case each deleted spoke has one rim vertex in
+each component.
+\end{lem}
+\begin{proof}
+Every component must meet a deleted spoke away from $h$, since otherwise
+it was isolated from $h$ in $N$. The three displayed spokes exhaust
+the edges on $h$. Each of their six outer points belongs to a surviving
+row. Thus each component contains a row. If the two rows are separated,
+the displayed incidence pattern gives the crossing assertion.
+\end{proof}
+
+For comparison, deleting a rim point of $F$ leaves two spokes joined
+by the opposite row. In $Q$, deleting a centre leaves the other star,
+and deleting a rim vertex leaves the two stars joined through remaining
+rim vertices. Each deletion spans all remaining points.
+The formal split is in \src{TerminalEssential}{59-L126}{\code{FHubs.dichotomy}
+and \code{TerminalTriple.essential\_cases}}. It explicitly allows a
+disconnected remainder. We next give the separate expansion used for
+an entire five-edge host.
+
+\seg{Block conventions.} In the following three six-edge systems,
+$1,2$ are the ends and the other seven points form the interior.
+An extra incidence is a pair $(e,v)$ with $e$ outside the six edges and
+$v$ an interior point on $e$. A block with $j$ extra incidences scores
+$\max(2-j,0)$. A packing requires disjoint interiors, and $L$ is the
+maximum sum of scores. A block of score two is intact.
+\begin{center}
+\begin{tabular}{cccccccc}
+\toprule
+Type & \multicolumn{2}{c}{End edges}&\multicolumn{4}{c}{Remaining edges}& Cases\\
+\midrule
+I   &134&235&367&468&479&589&12\\
+II  &134&235&367&468&569&789&12\\
+III &183&284&856&879&357&469&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{lem}\label{expand}
+Replace any edge $p$ of $F$ by $xA,yB$, where $A,B$ are distinct
+two-subsets of $p$ and $x,y$ are fresh. The result is a listed block
+with end set $\{x,y\}$.
+\end{lem}
+\begin{proof}
+There are $5\cdot3\cdot2=30$ ordered choices. A row gives type II.
+A spoke gives type III if $h\in A\cap B$, and type I otherwise.
+For a direct finite check, map $1,2$ to the ends in both orders and
+$3,\ldots,9$ to all permutations of the old points, comparing the six
+edges as sets. The column at right gives the counts. Explicit relabellings
+are certified in \src{TerminalFTable}{85-L91}{\code{FTable.expand}}.
+\end{proof}
+
+\newpage
+\secx{Expansion in place of the marked-edge test}
+
+\seg{The five-edge host.} Here is the precise application of
+Lemma~\ref{expand}. Let $G$ be the old family and $U$ a subset of its
+vertices. Assume every old triple meets $U$ at most once. Take
+$T\subseteq U$ of size three and suppose $G\cup\{T\}=F$ up to relabelling.
+Every point outside $T$ lies on an old edge meeting $T$: for a deleted
+row use the spokes, and for a deleted spoke use the other spokes and
+rows. Hence $U=T$. If $U$ is the union of the two terminal pairs
+$A,B$, the pairs must be distinct. Reinstating $xA,yB$ therefore
+produces a block. In the system
+\[
+                    H=G\cup\{xA,yB,txy\},
+\]
+where $x,y,t$ are fresh, the only remaining edge is $txy$. It misses
+the interior. Thus $H$ cannot have zero score. This proves the
+exclusion under the terminal hypotheses, which the marked $F$ in
+Proposition~\ref{counter} alone does not supply.
+See \src{TerminalFBlock}{79-L152}{\code{Terminal.no\_spoke}}
+and \src{CopyCubic}{96-L111}{\code{Label.F\_proper}}.
+
+\seg{The column with a retained arm.} A different argument is needed
+when more edges remain. Write $C=G\cup\{T\}$ with $T=zbc$,
+$T\notin G$, and let $V$ be the upper row containing $z$, distinct
+from $T$. Allow $V$ to be absent from $G$. Use the ordinary potential $P(C)=9\tau(C)-2|V(C)|-2|C|$,
+even for the designated arm $T$. We adapt the three-edge replacement
+of \one, Lemma 11. The new step is the transfer away from $V$ and
+the bound on four degrees. For fresh $t,x,y$, put
+\begin{equation}\label{expand2}
+                M=G\cup\{txy,xzb,yzc\}.
+\end{equation}
+Suppose $C$ is a connected critical linear triple system and
+$G\in\cQ$. Then $M\in\cQ$: append the two arms and then the leaf
+edge, each with a fresh vertex. Linearity is preserved, sparsity follows
+by removing the last appended edge, and a forbidden copy cannot use a
+fresh vertex of degree one. Connectivity follows by replacing $T$ with
+the connected three-edge family on its old and new vertices.
+
+Criticality gives $\tau(G)=\tau(C)-1$. Every minimum cover of $G$
+misses $T$. A cover of $M$ requires at least one fresh vertex, and if
+it uses only one, its old part must meet $T$ to hit both arms.
+Conversely a minimum cover of $G$ together with $x,y$ suffices. Therefore
+\[
+ \tau(M)=\tau(C)+1,\quad |V(M)|+|M|=|V(C)|+|C|+5,\quad P(M)=P(C)-1.
+\]
+The expansion is critical. Omitting $txy$ allows $z$ with a minimum
+cover of $G$. Omitting one arm allows the fresh endpoint of the other.
+For an old edge, a saving cover of $C$ after its deletion meets $T$,
+so one fresh endpoint suffices. Finally $t,x$ cannot occur together
+in a minimum cover, since $t$ would be redundant.
+See \src{CrownLift}{82-L112}{\code{CrownLift}} and
+\src{CrownClass}{11-L42}{\code{Crown.closed}}.
+
+\newpage
+\subsection*{The four-vertex estimate}
+Write $d_C(u)$ for the number of edges of $C$ through $u$. Assume $d_G(u)\le2$ for $u\in V\setminus\{z\}$ and
+$d_C(z)\ge2$. Use the induction conclusion for the smaller expansion
+$M$: a maximum packing of positive blocks has score $L$ with
+$2P(M)-L\le2$, and equality requires all its blocks to be intact.
+These are precisely the numerical clauses of
+\src{WeakScore}{17-L22}{\code{Core}} after excluding the pair-compatible
+alternative by the leaf. The strict size comparison for this use of
+induction appears in \src{ColumnPivot}{135-L148}{\code{FirstQ.pivot}}.
+
+\begin{prop}\label{pivot}
+Either there is a packing of blocks based in $G\setminus\{V\}$,
+scored in $C$, of total score $s$ with $2P(C)-s\le4$, or for every
+four-element set $Y\subseteq V(C)\setminus\{z\}$,
+\[
+                          \sum_{u\in Y}d_C(u)\le9.
+\]
+\end{prop}
+\begin{proof}
+A block cannot use $txy$. In the table any edge with all three block
+degrees at most two has all three equal to two, whereas $d_M(t)=1$.
+Consequently $x,y$ cannot be interior points, since each is now on at
+most one base edge. Any block using an arm contains $z$ in its interior:
+each base edge has at most one end. A positive block based wholly in
+$G$ cannot use $V$. Indeed, if $z$ were an end on $V$, its block
+degree would be one and the other two degrees at most two, violating
+the same test. If $z$ were interior, the two fresh arms would give
+two extra incidences, reducing the score to zero.
+
+Thus at most one selected block fails to transfer, since all such
+blocks contain $z$ internally. Scores of the others can only increase
+on passing to $C$, by the vertex degrees in \eqref{expand2}.
+If the lost block is defective, the induction inequality is strict,
+so $2P(C)-s\le1+2+1=4$. With no loss the bound is immediate.
+
+If an intact block is lost, it contains both arms since $z$ is internal.
+Its ends are $x,y$ and its interior contains $z,b,c$. Every old edge
+lies in this block: an omitted old edge cannot touch its interior by
+intactness or its fresh ends by construction. All omitted old edges
+together would then be separated from the block and $txy$, contrary
+to connectivity. Thus all old vertices are interior. Their seven
+interior places have total block degree $18-2=16$. The centre uses
+$d_C(z)+1\ge3$, and the two places outside $Y\cup\{z\}$ use at least
+two each. The remaining sum is at most $16-3-4=9$, as certified in
+\src{ColumnCrown}{106-L142}{\code{Crown.column\_full}}.
+\end{proof}
+
+\seg{Why this suffices.} In the final insertion, both arms survive.
+Their disjoint outer pairs give four points of degree at least three
+when no old incidence is lost (\src{ColumnForm}{40-L81}{\code{saving}}).
+Hence $12>9$ forces the packing alternative. Here $P(C)\ge3$,
+so $s\ge2$. Removing blocks using the added triple $X$ leaves score
+zero by \src{ColumnPay}{60-L112}{\code{paid}} with zero charges.
+At most one block used $X$, so it was intact. This is exactly the
+case ruled out by \src{ColumnFull}{60-L88}{\code{no\_intact}} in the
+column geometry. The argument does not require $C-z$ to be connected.
+
+\newpage
+\secx{Proof of Theorem~\ref{main} with the Lean certificate}
+All declarations in this section refer to the fixed tree \repo.
+We state explicitly which larger formal results we use.
+
+\seg{Lower bound.} Suppose \eqref{cover} fails. By
+\src{Main}{50-L56}{\code{target\_iff}} the supremum cannot then be $5/9$.
+The progression systems are in $\cQ$. In particular, distinct edges have
+different midpoints, and neither extreme point of a subfamily is a midpoint,
+giving the gap of two. For the full reduction, including exclusion of
+$F,Q$, see \src{Insertion}{13-L34}{\code{leastQ\_of\_failure}}.
+Minimization uses the order $|V(H)|+|H|$ over all systems in $\cQ$. \src{FirstQ}{27-L58}{\code{firstQ\_of\_failure}} selects
+a connected critical system $H\in\cQ$ at which the numerical assertion
+\code{Core} first fails. All smaller systems in the class supply the
+induction hypothesis, including those built by replacement.
+
+The reduction \src{SharedOnly}{12-L46}{\code{FirstQ.shared\_only}}
+gives a terminal set of at least three points. For a chosen terminal
+triple $T$, the inserted system $N=G\cup\{T\}$ contains an $F$ with
+a second obstruction sharing precisely the edge $T$ and no other
+vertices outside that edge. In the formal reduction, the alternative
+where all vertices of the copy are essential first uses
+\src{FiveFrame}{52-L70}{\code{Label.frame}}. This calls the five-edge
+exclusion of Section 4 and obtains connected deletions on the rim.
+\src{ColumnFinish}{147-L154}{\code{ColumnEdit.impossible}} excludes
+the resulting column by successive edits. The final edit uses
+Proposition~\ref{pivot} through \src{ColumnTie}{24-L59}{\code{raised}
+and \code{tie}}. These are applications within a longer induction.
+The formal arguments for the intervening reductions are part of the certificate.
+
+Let $w$ be the centre of the remaining $F$. The common row has
+degree three at each point. If $d_N(w)=3$, the shared-row induction
+transfers degree three to the opposite row, contradicting the exclusion
+of an entirely cubic copy. Together with the upper bound of four this is
+\src{LastHub}{13-L36}{\code{four\_hub\_of\_failure}}, which supplies
+a shared-row witness, its induction data and $d_N(w)=4$.
+For that very witness, \src{HubCubic}{12-L31}{\code{SharedRow.hub\_cubic}}
+takes $d_N(w)\le4$ and proves $d_N(w)=3$ by deletion at $w$.
+This contradiction proves \eqref{cover}. See the assembled proof in
+\src{Solution}{13-L30}{\code{JSP621.Solution}}.
+
+\seg{Sharpness.} The
+\href{https://github.com/dawncx0825/JSP-000621-Lean/blob/055473060a851ca4e2678ac83b52ac126492bbfb/OPL/Erdos757/FiveNinths.lean}{Open Problems Lab certificate}
+uses the following rational sets,
+\[
+ S_0=\{0,49,75,83,98,101,117,119,121,159,269\},\qquad
+ S_{k+1}=S_0\cup(101+\tfrac{18}{269}S_k).
+\]
+It proves that these sets
+are $(4,5)$-sets and that $|S_k|=11+9k$ and $h(S_k)\le7+5k$.
+Embedding the rational sets in $\mathbb R$ preserves all relations.
+Since $(7+5k)/(11+9k)\to5/9$, no larger constant works. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\seg{Scope.} We prove the real-set statement, including the empty set
+in the lower bound. We do not claim Liu's stronger abstract inequality
+$9\tau\le4n-2$ for the entire class as a separate result here.
+
+\newpage
+\secx{Evidence and attribution}
+
+\seg{Contribution.} Peilin Liu proposed the sharp lower bound and supplied
+the critical-system strategy in \one\ (mathematical submission \pr{5819}).
+Xiru An directed the Lean proof and contributed the treatment of the
+disconnected centre, the terminal expansion and the column argument
+above. OpenAI Codex assisted extensively with mathematical reasoning,
+formalization, checks and writing. The upper bound is due to an
+\href{https://erdosproblemaday.com/submission/7bkzb8}{anonymous contributor},
+formalized by Christopher Gilson / Open Problems Lab. The project builds
+on prior work by Ma and Tang, Amin Ouahchi, Pan Arabica Systems and
+others identified in the
+\href{https://github.com/dawncx0825/JSP-000621-Lean/blob/535930fa5d701ba79f5bb9fddbf5c217db1ea81f/ATTRIBUTION.md}{source and licence record}.
+
+\seg{Chronology.} Times are GitHub repository activities or PR openings
+in December 2026 (UTC). Links point to the cited versions.
+A push dates a repository event. It does not by itself date first public
+visibility or private discovery.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Day and time & Record & Content\\
+\midrule
+14 15:48:08 & \one & Five ninths for Sidon subsets of $(4,5)$-sets\\
+14 18:51:05 & \href{https://github.com/dawncx0825/JSP-000621-Lean/blob/fc02779b9368caff8ada6f52dfbed6df35cc6b5e/JSP621/TerminalEssential.lean}{\code{fc02779b}} & Explicit two-component alternative\\
+14 18:58:04 & \href{https://github.com/dawncx0825/JSP-000621-Lean/blob/de83df05b530881e7042aedcaf1c2e67eccc4046/ATTRIBUTION.md}{\code{de83df05}} & Disconnected centre noted in writing\\
+14 20:21:32 & \href{https://github.com/dawncx0825/JSP-000621-Lean/blob/2f4dc2dcfe1a9902e9ea164a074dfdecfa09b74d/JSP621/ColumnPivot.lean}{\code{2f4dc2dc}} & Column argument including the degree estimate\\
+14 20:33:02 & \repo & Complete real-set proof in Lean\\
+14 21:17:03 & \pr{5822} & An submits the complete proof for Lean review\\
+14 23:40:40 & \href{https://github.com/peilinliu66-dev/number-theory-notes/blob/13a5f699f19ba3d0d8a31c215eca3cff9426f656/Erdos757/OPL/Liu757/Sources.lean\#L78-L96}{\code{13a5f699}} & Liu's Lean branch records the corrected test\\
+15 03:01:29 & \pr{5830} & Liu cites \pr{5822} and reports a separate proof\\
+15 03:09:56 & \three & Revised Lemma 10 and Section 14 argument\\
+\bottomrule
+\end{tabular}
+\end{center}
+Liu's \href{https://github.com/peilinliu66-dev/number-theory-notes/compare/db012ce289bc6803402d1827601ba7cb976285fb...408ba48498f5bb07c29dd7352c6378887fac37f5}{revision}
+retains a centred $F$ and excludes it in Section 14 by comparing ranks
+of exterior pairs. It cites his \href{https://github.com/peilinliu66-dev/number-theory-notes/blob/408ba48498f5bb07c29dd7352c6378887fac37f5/JSP-000621.tex\#L3193-L3196}{own Lean development}. The reference to
+\pr{5822} establishes awareness in the text of \pr{5830}. We have
+no evidence establishing how Liu first found the exception. The
+contribution asserted here rests on the earlier proof and its content.
+
+\seg{Proof audit.} Start with \code{JSP621.erdos\_757} in \repo,
+using Lean 4.37.0-rc2. The axiom report contains only \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. Traversing the Lean
+declaration bodies and separately tracing the
+\href{https://github.com/dawncx0825/JSP-000621-Lean/blob/535930fa5d701ba79f5bb9fddbf5c217db1ea81f/verification/VERIFIED.md}{recorded solution export}
+both reach \code{Terminal.no\_spoke}, \code{FTable.expand},
+\code{ColumnBill.tie} and \code{Crown.column\_full}.
+Within the project, neither traversal reaches \code{TerminalTriple.essential\_cases}
+or \code{Terminal.no\_low\_pair}. These document the diagnosis.
+The proof uses the separate arguments of Section 4. Reproduction
+scripts and the exact paths accompany this paper.
+\end{document}
